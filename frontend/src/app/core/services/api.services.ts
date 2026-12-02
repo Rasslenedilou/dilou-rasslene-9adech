@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import {
   ApercuProduit,
   CategorieProduit,
+  DonneesCarte,
   FiltresReleves,
   Marche,
   Produit,
@@ -131,5 +132,10 @@ export class StatistiquesService {
 
   produit(id: number, ville?: string): Observable<StatistiquesProduit> {
     return this.http.get<StatistiquesProduit>(`${this.url}/produits/${id}`, { params: parametres({ ville }) });
+  }
+
+  /** Données de la carte : prix par ville et par marché d'un produit, ou indice tous produits. */
+  carte(produitId?: number): Observable<DonneesCarte> {
+    return this.http.get<DonneesCarte>(`${this.url}/carte`, { params: parametres({ produitId }) });
   }
 }

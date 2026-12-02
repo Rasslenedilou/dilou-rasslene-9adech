@@ -11,7 +11,8 @@ import { JwtPayload } from '../auth/decorators/auth.decorators.js';
 import { MarchesService } from '../marches/marches.service.js';
 import { ProduitsService } from '../produits/produits.service.js';
 import { Role, Utilisateur } from '../utilisateurs/entities/utilisateur.entity.js';
-import { CreateReleveDto, QueryReleveDto, QueryStatistiquesDto, UpdateReleveDto } from './dto/releve.dto.js';
+import { calculerCarte, DonneesCarte } from './carte.js';
+import { CreateReleveDto, QueryCarteDto, QueryReleveDto, QueryStatistiquesDto, UpdateReleveDto } from './dto/releve.dto.js';
 import { RelevePrix } from './entities/releve-prix.entity.js';
 import {
   ApercuProduit,
@@ -137,6 +138,13 @@ export class RelevesService {
         nombreReleves: siens.length,
       };
     });
+  }
+
+  /** Données de la carte : prix moyen par ville et par marché (ou indice tous produits). */
+  async carte(query: QueryCarteDto): Promise<DonneesCarte> {
+    const produit = query.produitId ? await this.produitsService.findOne(query.produitId) : null;
+    const releves = await this.relevesRecents(undefined, produit?.id);
+    return calculerCarte(releves, produit);
   }
 
   private relevesRecents(ville?: string, produitId?: number): Promise<RelevePrix[]> {

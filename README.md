@@ -33,7 +33,7 @@ Projet individuel du module **Développement Angular (ICE4)** — **Rasslene Dil
 
 | Acteur | Ce qu'il peut faire |
 |---|---|
-| **Visiteur** | Consulter les prix moyens de la semaine, filtrer par ville, catégorie ou nom, voir les plus fortes hausses et baisses, consulter le détail d'un produit (moyenne, min, max, tendance, courbe, prix par marché, marché le moins cher) et les marchés |
+| **Visiteur** | Explorer la **carte interactive de la Tunisie** (prix moyen par ville et par marché d'un produit, marchés les moins chers en général), consulter les prix moyens de la semaine, filtrer par ville, catégorie ou nom, voir les plus fortes hausses et baisses, consulter le détail d'un produit (moyenne, min, max, tendance, courbe, prix par marché, marché le moins cher) et les marchés |
 | **Membre** | Tout ce que fait le visiteur, plus : signaler un prix, modifier ou supprimer ses relevés, signaler un relevé suspect |
 | **Administrateur** | Tout ce que fait le membre, plus : gérer les produits et les marchés (CRUD), modérer les relevés signalés |
 
@@ -88,6 +88,9 @@ Pour tout arrêter : `docker compose down` (ajoutez `-v` pour effacer aussi la b
 
 ## Captures d'écran
 
+### Carte interactive des prix
+![Carte des prix](docs/captures/carte.png)
+
 | Détail d'un produit | Version mobile |
 |---|---|
 | ![Détail produit](docs/captures/produit.png) | ![Mobile](docs/captures/mobile.png) |
@@ -131,7 +134,7 @@ Cahier des charges : [`docs/cahier-des-charges.md`](docs/cahier-des-charges.md).
 
 | Principe exigé | Où le trouver |
 |---|---|
-| **Composants réutilisables, `@Input` / `@Output`** | [`PrixCardComponent`](frontend/src/app/shared/components/prix-card.component.ts) (`@Input apercu`, `@Output selectionner`), [`RelevesTableComponent`](frontend/src/app/shared/components/releves-table.component.ts) (6 `@Input`, 4 `@Output`), [`CourbePrixComponent`](frontend/src/app/shared/components/courbe-prix.component.ts) |
+| **Composants réutilisables, `@Input` / `@Output`** | [`PrixCardComponent`](frontend/src/app/shared/components/prix-card.component.ts) (`@Input apercu`, `@Output selectionner`), [`RelevesTableComponent`](frontend/src/app/shared/components/releves-table.component.ts) (6 `@Input`, 4 `@Output`), [`CourbePrixComponent`](frontend/src/app/shared/components/courbe-prix.component.ts), [`CarteTunisieComponent`](frontend/src/app/shared/components/carte-tunisie/carte-tunisie.component.ts) (`@Input villes`, `@Output villeChoisie`) |
 | **Directives de contrôle** | `@if`, `@for` / `@empty`, `@switch` dans tous les templates (ex. [`admin.component.html`](frontend/src/app/pages/admin/admin.component.html)) |
 | **Pipes personnalisés** | [`pipes.ts`](frontend/src/app/shared/pipes/pipes.ts) : `dinar` (2800 → `2,800 DT/kg`), `tendance` (`↑ +4,2 %`), `categorie`, `unite` |
 | **Services et injection de dépendances** | [`api.services.ts`](frontend/src/app/core/services/api.services.ts) : `ProduitService`, `MarcheService`, `ReleveService`, `StatistiquesService` ; [`auth.service.ts`](frontend/src/app/core/services/auth.service.ts) ; injection avec `inject()` |
@@ -147,7 +150,7 @@ Cahier des charges : [`docs/cahier-des-charges.md`](docs/cahier-des-charges.md).
 
 ## API REST et Swagger
 
-24 endpoints, tous documentés dans Swagger : description, paramètres, corps de requête, codes de réponse et schémas.
+25 endpoints, tous documentés dans Swagger : description, paramètres, corps de requête, codes de réponse et schémas.
 Les routes protégées affichent un cadenas. Le bouton **Authorize** accepte le jeton renvoyé par `/api/auth/connexion`.
 
 | Ressource | Endpoints | Accès |
@@ -155,7 +158,7 @@ Les routes protégées affichent un cadenas. Le bouton **Authorize** accepte le 
 | Produits | `GET /api/produits?categorie=`, `GET /api/produits/:id`, `POST`, `PATCH /:id`, `DELETE /:id` | lecture publique, écriture admin |
 | Marchés | `GET /api/marches?ville=`, `GET /api/marches/villes`, `GET /api/marches/:id`, `POST`, `PATCH /:id`, `DELETE /:id` | lecture publique, écriture admin |
 | Relevés de prix | `GET /api/releves?produitId=&marcheId=&ville=&signale=&mesReleves=`, `GET /:id`, `POST`, `PATCH /:id`, `DELETE /:id`, `POST /:id/signalement`, `DELETE /:id/signalement` | lecture publique, écriture membre (auteur), modération admin |
-| Statistiques | `GET /api/statistiques/apercu?ville=`, `GET /api/statistiques/produits/:id?ville=` | public |
+| Statistiques | `GET /api/statistiques/apercu?ville=`, `GET /api/statistiques/produits/:id?ville=`, `GET /api/statistiques/carte?produitId=` | public |
 | Authentification | `POST /api/auth/inscription`, `POST /api/auth/connexion`, `GET /api/auth/moi` | public / membre |
 
 Codes de réponse utilisés : `200`, `201`, `204`, `400` (validation, prix non plausible, date future), `401`, `403`, `404`, `409` (doublon).
@@ -165,8 +168,8 @@ Codes de réponse utilisés : `200`, `201`, `204`, `400` (validation, prix non p
 ## Tests et intégration continue
 
 ```bash
-cd backend  && npm test               # 28 tests : services, calculs statistiques, authentification
-cd frontend && npx ng test --watch=false   # 33 tests : services HTTP, composants, pipes, validateurs, guards, interceptors
+cd backend  && npm test               # 34 tests : services, calculs statistiques, authentification
+cd frontend && npx ng test --watch=false   # 40 tests : services HTTP, composants, pipes, validateurs, guards, interceptors
 ```
 
 Le workflow GitHub Actions [`ci.yml`](.github/workflows/ci.yml) s'exécute à chaque push et à chaque Pull Request :
@@ -219,6 +222,7 @@ dilou-rasslene-9adech/
 
 - Squelettes générés avec [Angular CLI](https://angular.dev/tools/cli) et [Nest CLI](https://docs.nestjs.com/cli/overview)
 - Documentation officielle : [Angular](https://angular.dev), [NestJS](https://docs.nestjs.com) (dont [OpenAPI](https://docs.nestjs.com/openapi/introduction) et [authentification](https://docs.nestjs.com/security/authentication)), [TypeORM](https://typeorm.io)
+- Carte : [Leaflet](https://leafletjs.com) et fond de carte [OpenStreetMap](https://www.openstreetmap.org/copyright) (© contributeurs OpenStreetMap)
 - Bibliothèques : `@nestjs/swagger`, `@nestjs/typeorm`, `@nestjs/jwt`, `bcryptjs`, `class-validator`, `pg`
 - Les prix des données de démonstration sont des ordres de grandeur fictifs, générés automatiquement
 - **Assistance IA** : Claude (Anthropic) a été utilisé pour accélérer l'écriture du code et de la documentation ; l'ensemble du code a été relu, testé et peut être expliqué par l'auteur

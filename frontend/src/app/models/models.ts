@@ -101,3 +101,34 @@ export interface ErreurApi {
   message: string | string[];
   error?: string;
 }
+
+/** Carte : PRIX = un produit choisi (valeurs en millimes) ; INDICE = tous produits (100 = moyenne nationale). */
+export type ModeCarte = 'PRIX' | 'INDICE';
+
+export interface MarcheCarte {
+  marche: Marche;
+  latitude: number;
+  longitude: number;
+  valeur: number;
+  /** Écart en % avec la moyenne nationale (négatif = moins cher). */
+  ecart: number;
+  nombreReleves: number;
+}
+
+export interface VilleCarte {
+  ville: string;
+  latitude: number;
+  longitude: number;
+  valeur: number;
+  ecart: number;
+  nombreReleves: number;
+  marches: MarcheCarte[];
+}
+
+export interface DonneesCarte {
+  mode: ModeCarte;
+  produit: Produit | null;
+  moyenneNationale: number | null;
+  villes: VilleCarte[];
+  marchesMoinsChers: MarcheCarte[];
+}

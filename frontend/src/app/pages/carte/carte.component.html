@@ -1,0 +1,113 @@
+<div class="conteneur page pile">
+  <header class="ligne entre">
+    <div>
+      <h1>🗺️ La carte des prix</h1>
+      <p class="doux">
+        @if (carte.value()?.produit; as p) {
+          Prix moyen {{ p.unite | unite }} de <strong>{{ p.nom }}</strong> dans chaque ville, sur les 30 derniers jours.
+        } @else {
+          Quelles villes et quels marchés sont les moins chers, tous produits confondus ?
+        }
+      </p>
+    </div>
+    <div class="champ choix-produit">
+      <label for="produit">Produit</label>
+      <select id="produit" [value]="produitId() ?? ''" (change)="choisirProduit($any($event.target).value)">
+        <option value="">🧺 Tous les produits (indice)</option>
+        @for (groupe of produitsParCategorie(); track groupe.categorie) {
+          <optgroup [label]="groupe.categorie | categorie">
+            @for (p of groupe.produits; track p.id) {
+              <option [value]="p.id" [selected]="p.id === produitId()">{{ p.nom }}</option>
+            }
+          </optgroup>
+        }
+      </select>
+    </div>
+  </header>
+
+  <div class="disposition">
+    <section class="zone-carte">
+      @if (carte.error()) {
+        <div class="carte vide">Impossible de charger la carte.</div>
+      } @else {
+        <app-carte-tunisie
+          [villes]="carte.value()?.villes ?? []"
+          [mode]="carte.value()?.mode ?? 'INDICE'"
+          [unite]="unite()"
+          [villeSelectionnee]="villeSelectionnee()"
+          (villeChoisie)="choisirVille($event)"
+        />
+      }
+      <div class="legende petit">
+        <span>Moins cher</span>
+        <span class="degrade" aria-hidden="true"></span>
+        <span>Plus cher</span>
+        <span class="doux">· que la moyenne nationale
+          @if (carte.value()?.mode === 'PRIX' && carte.value()?.moyenneNationale) {
+            ({{ carte.value()!.moyenneNationale | dinar: unite() }})
+          }
+          · taille = nombre de relevés</span>
+      </div>
+    </section>
+
+    <aside class="panneau carte-panneau">
+      @if (carte.isLoading() && !carte.hasValue()) {
+        <p class="chargement">Chargement…</p>
+      } @else if (villeDetail(); as v) {
+        <button type="button" class="bouton secondaire petit" (click)="choisirVille(null)">← Toutes les villes</button>
+        <h2>📍 {{ v.ville }}</h2>
+        <p class="valeur-ville">
+          <strong>{{ libelle(v.valeur, v.ecart) }}</strong>
+          <span class="badge" [style.background]="couleurEcart(v.ecart)" style="color:#fff">{{ texteEcart(v.ecart) }}</span>
+        </p>
+        <p class="petit doux">{{ v.nombreReleves }} relevés dans {{ v.marches.length }} marché(s)</p>
+        <ol class="liste">
+          @for (m of v.marches; track m.marche.id; let premier = $first) {
+            <li>
+              <span class="pastille" [style.background]="couleurEcart(m.ecart)"></span>
+              <a [routerLink]="['/marches', m.marche.id]">{{ m.marche.nom }}</a>
+              @if (premier && v.marches.length > 1) { <span class="badge baisse">le moins cher</span> }
+              <span class="valeur">{{ libelle(m.valeur, m.ecart) }}</span>
+            </li>
+          }
+        </ol>
+        @if (carte.value()?.produit; as p) {
+          <a class="bouton petit" [routerLink]="['/produits', p.id]" [queryParams]="{ ville: v.ville }">Voir le détail à {{ v.ville }}</a>
+        }
+      } @else if (carte.value(); as c) {
+        @if (c.villes.length === 0) {
+          <p class="vide">Aucun relevé récent pour ce produit.</p>
+        } @else {
+          <h2>🏆 Marchés les moins chers</h2>
+          <ol class="liste">
+            @for (m of c.marchesMoinsChers; track m.marche.id) {
+              <li>
+                <span class="pastille" [style.background]="couleurEcart(m.ecart)"></span>
+                <a [routerLink]="['/marches', m.marche.id]">{{ m.marche.nom }}</a>
+                <span class="petit doux">{{ m.marche.ville }}</span>
+                <span class="valeur">{{ libelle(m.valeur, m.ecart) }}</span>
+              </li>
+            }
+          </ol>
+
+          <h2>Classement des villes</h2>
+          @if (ecartVilles()) {
+            <p class="petit doux">Jusqu'à <strong>{{ ecartVilles() }} %</strong> d'écart entre la ville la moins chère et la plus chère.</p>
+          }
+          <ol class="liste">
+            @for (v of c.villes; track v.ville) {
+              <li>
+                <button type="button" class="lien-ville" (click)="choisirVille(v.ville)">
+                  <span class="pastille" [style.background]="couleurEcart(v.ecart)"></span>
+                  {{ v.ville }}
+                </button>
+                <span class="valeur">{{ libelle(v.valeur, v.ecart) }}</span>
+              </li>
+            }
+          </ol>
+          <p class="petit doux">Cliquez sur une ville (ici ou sur la carte) pour voir le prix de chacun de ses marchés.</p>
+        }
+      }
+    </aside>
+  </div>
+</div>

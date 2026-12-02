@@ -76,3 +76,13 @@ export class QueryStatistiquesDto {
   @IsString()
   ville?: string;
 }
+
+/** Paramètre de la carte : produit choisi (sinon, indice tous produits confondus). */
+export class QueryCarteDto {
+  @ApiPropertyOptional({ description: 'Produit à afficher. Sans produit : indice de prix tous produits confondus', example: 1 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  produitId?: number;
+}
