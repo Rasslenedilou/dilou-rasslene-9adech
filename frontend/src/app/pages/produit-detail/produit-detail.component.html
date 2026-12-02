@@ -1,0 +1,105 @@
+<div class="conteneur page pile">
+  <a routerLink="/" class="petit">← Tous les prix</a>
+
+  @if (stats.isLoading() && !stats.hasValue()) {
+    <p class="chargement">Chargement…</p>
+  } @else if (stats.error()) {
+    <div class="carte vide">
+      <p>Ce produit est introuvable.</p>
+      <a class="bouton" routerLink="/">Retour à l'accueil</a>
+    </div>
+  } @else if (stats.value(); as s) {
+    <header class="ligne entre">
+      <div>
+        <span class="petit doux">{{ s.produit.categorie | categorie }} · prix pour {{ s.produit.unite | unite }}</span>
+        <h1>{{ s.produit.nom }}</h1>
+      </div>
+      <a class="bouton" routerLink="/releves/nouveau" [queryParams]="{ produitId: s.produit.id }">+ Signaler un prix</a>
+    </header>
+
+    <div class="champ ville">
+      <label for="ville">Ville</label>
+      <select id="ville" [ngModel]="ville()" (ngModelChange)="ville.set($event)">
+        <option value="">Toute la Tunisie</option>
+        @for (v of store.villes(); track v) {
+          <option [value]="v">{{ v }}</option>
+        }
+      </select>
+    </div>
+
+    @if (s.nombreReleves === 0) {
+      <div class="carte vide">Aucun relevé sur les 30 derniers jours {{ ville() ? 'à ' + ville() : '' }}.</div>
+    } @else {
+      <div class="chiffres">
+        <div class="carte chiffre principal">
+          <span class="petit doux">Prix moyen (30 jours)</span>
+          <strong>{{ s.prixMoyen | dinar: s.produit.unite }}</strong>
+          <span class="badge" [class.hausse]="(s.tendance ?? 0) > 0" [class.baisse]="(s.tendance ?? 0) < 0">
+            {{ s.tendance | tendance }} sur 7 jours
+          </span>
+        </div>
+        <div class="carte chiffre">
+          <span class="petit doux">Le moins cher</span>
+          <strong>{{ s.prixMin | dinar }}</strong>
+        </div>
+        <div class="carte chiffre">
+          <span class="petit doux">Le plus cher</span>
+          <strong>{{ s.prixMax | dinar }}</strong>
+        </div>
+        <div class="carte chiffre">
+          <span class="petit doux">Relevés</span>
+          <strong>{{ s.nombreReleves }}</strong>
+        </div>
+      </div>
+
+      @if (s.moinsCher; as mc) {
+        <div class="carte conseil">
+          💡 Le marché le moins cher : <strong>{{ mc.marche.nom }}</strong> ({{ mc.marche.ville }}),
+          en moyenne <strong>{{ mc.prixMoyen | dinar }}</strong>.
+          @if (ecart()) { <span>Jusqu'à <strong>{{ ecart() }} %</strong> d'écart entre les marchés.</span> }
+        </div>
+      }
+
+      <div class="deux-colonnes">
+        <section class="carte">
+          <h2>Évolution du prix</h2>
+          <app-courbe-prix [points]="s.historique" />
+        </section>
+
+        <section class="carte">
+          <h2>Prix par marché</h2>
+          <div class="tableau-conteneur">
+            <table>
+              <thead>
+                <tr><th>Marché</th><th class="nombre">Moyenne</th><th class="nombre">Dernier prix</th></tr>
+              </thead>
+              <tbody>
+                @for (pm of s.parMarche; track pm.marche.id; let premier = $first) {
+                  <tr>
+                    <td>
+                      <a [routerLink]="['/marches', pm.marche.id]">{{ pm.marche.nom }}</a>
+                      <span class="petit doux"> · {{ pm.marche.ville }}</span>
+                      @if (premier) { <span class="badge baisse">moins cher</span> }
+                    </td>
+                    <td class="nombre">{{ pm.prixMoyen | dinar }}</td>
+                    <td class="nombre petit doux">{{ pm.dernierPrix | dinar }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    }
+
+    <section class="carte">
+      <h2>Derniers relevés</h2>
+      <app-releves-table
+        [releves]="releves.value() ?? []"
+        [afficherProduit]="false"
+        [peutSignaler]="auth.estConnecte()"
+        (signaler)="signaler($event)"
+      />
+    </section>
+  }
+</div>

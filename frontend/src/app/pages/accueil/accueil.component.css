@@ -1,0 +1,63 @@
+.hero {
+  background:
+    radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 45%),
+    linear-gradient(160deg, var(--primaire-clair), var(--fond));
+  padding-block: 2.5rem 2rem;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.surtitre {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  max-width: 18ch;
+}
+
+.hero em {
+  color: var(--primaire);
+}
+
+.intro {
+  max-width: 52ch;
+  color: var(--texte-doux);
+  font-size: 1.05rem;
+}
+
+.filtres {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.variations {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.petit-titre {
+  font-size: 1rem;
+}
+
+.variation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0.45rem 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px dashed var(--bordure);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.variation:last-of-type {
+  border-bottom: 0;
+}
