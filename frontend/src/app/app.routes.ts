@@ -17,6 +17,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/produit-detail/produit-detail.component').then((m) => m.ProduitDetailComponent),
   },
   {
+    path: 'carte',
+    title: 'Carte des prix — 9adech ?',
+    loadComponent: () => import('./pages/carte/carte.component').then((m) => m.CarteComponent),
+  },
+  {
     path: 'marches',
     title: 'Les marchés — 9adech ?',
     loadComponent: () => import('./pages/marches/marches.component').then((m) => m.MarchesComponent),
