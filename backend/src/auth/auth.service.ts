@@ -46,7 +46,7 @@ export class AuthService implements OnApplicationBootstrap {
   async connexion(dto: ConnexionDto): Promise<AuthReponseDto> {
     const utilisateur = await this.utilisateurs
       .createQueryBuilder('u')
-      .addSelect('u.motDePasseHash')
+      .addSelect(['u.motDePasseHash', 'u.email'])
       .where('u.email = :email', { email: dto.email.toLowerCase() })
       .getOne();
     // Même message dans les deux cas pour ne pas révéler si l'e-mail existe.
@@ -57,7 +57,11 @@ export class AuthService implements OnApplicationBootstrap {
   }
 
   async profil(id: number): Promise<Utilisateur> {
-    const utilisateur = await this.utilisateurs.findOneBy({ id });
+    const utilisateur = await this.utilisateurs
+      .createQueryBuilder('u')
+      .addSelect('u.email')
+      .where('u.id = :id', { id })
+      .getOne();
     if (!utilisateur) throw new NotFoundException('Utilisateur introuvable');
     return utilisateur;
   }
