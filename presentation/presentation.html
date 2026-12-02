@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Soutenance — 9adech ?</title>
+<style>
+  @page { size: 297mm 167mm; margin: 0; }
+  :root { --vert: #14532d; --vert-clair: #dcfce7; --orange: #c2410c; --orange-clair: #ffedd5; --fond: #faf7f2; --gris: #6b645c; --bord: #e6dfd3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; color: #1c1917; }
+  .slide { width: 297mm; height: 167mm; padding: 14mm 18mm; page-break-after: always; position: relative; overflow: hidden; background: var(--fond); display: flex; flex-direction: column; }
+  .slide::after { content: attr(data-n); position: absolute; right: 12mm; bottom: 7mm; font-size: 10pt; color: var(--gris); }
+  h1 { font-size: 26pt; color: var(--vert); margin: 0 0 8mm; }
+  h1 small { display: block; font-size: 12pt; color: var(--orange); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 2mm; }
+  p, li { font-size: 14pt; line-height: 1.45; }
+  ul { margin: 0; padding-left: 7mm; }
+  li { margin-bottom: 2.5mm; }
+  strong { color: var(--vert); }
+  code { font-family: Consolas, monospace; font-size: 12pt; background: #efe9de; padding: 0 4px; border-radius: 4px; }
+  .grille { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; flex: 1; align-items: start; }
+  .cartes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }
+  .carte { background: #fff; border: 1px solid var(--bord); border-radius: 10px; padding: 5mm 6mm; }
+  .carte h3 { margin: 0 0 2mm; font-size: 14pt; color: var(--vert); }
+  .carte p { font-size: 12pt; margin: 0; }
+  img { max-width: 100%; border-radius: 8px; border: 1px solid var(--bord); }
+  .titre { background: linear-gradient(150deg, var(--vert-clair), var(--fond) 60%), var(--fond); justify-content: center; }
+  .titre .ar { font-size: 34pt; color: var(--orange); font-weight: 800; margin: 0; }
+  .titre .nom { font-size: 64pt; font-weight: 900; color: var(--vert); margin: 0; line-height: 1; }
+  .titre .sous { font-size: 17pt; color: var(--gris); margin: 4mm 0 12mm; }
+  .grand { font-size: 22pt; line-height: 1.4; }
+  .chiffres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm; margin-top: 4mm; }
+  .chiffre { background: #fff; border: 1px solid var(--bord); border-radius: 10px; padding: 5mm; text-align: center; }
+  .chiffre b { display: block; font-size: 30pt; color: var(--vert); }
+  .chiffre span { font-size: 11pt; color: var(--gris); }
+  table { border-collapse: collapse; width: 100%; font-size: 11.5pt; }
+  td, th { border-bottom: 1px solid var(--bord); padding: 2mm 3mm; text-align: left; vertical-align: top; }
+  th { color: var(--vert); }
+  .flux { display: flex; align-items: center; gap: 4mm; font-size: 13pt; margin: 6mm 0; }
+  .boite { background: #fff; border: 2px solid var(--vert); border-radius: 10px; padding: 4mm 6mm; text-align: center; font-weight: 700; }
+  .boite span { display: block; font-weight: 400; font-size: 10.5pt; color: var(--gris); }
+  .fleche { color: var(--orange); font-weight: 800; font-size: 18pt; }
+  .encadre { background: var(--orange-clair); border-left: 5px solid var(--orange); padding: 4mm 6mm; border-radius: 6px; font-size: 13pt; }
+</style>
+</head>
+<body>
+
+<section class="slide titre" data-n="">
+  <p class="ar">قداش ؟</p>
+  <p class="nom">9adech ?</p>
+  <p class="sous">Les prix des marchés tunisiens, partagés par les citoyens</p>
+  <p style="font-size:13pt">Rasslene Dilou — Projet Angular ICE4 — Soutenance</p>
+</section>
+
+<section class="slide" data-n="2">
+  <h1><small>Le problème</small>« C'est normal, 2,800 DT le kilo de tomates ? »</h1>
+  <div class="grille">
+    <ul>
+      <li>Avec l'inflation, les prix changent <strong>chaque semaine</strong></li>
+      <li>Ils varient fortement <strong>d'un marché à l'autre</strong></li>
+      <li>Aucune source simple ne permet de comparer les prix <strong>réellement observés</strong></li>
+      <li>L'information circule de bouche à oreille, sans historique</li>
+    </ul>
+    <div class="encadre">
+      <p class="grand" style="margin:0">💡 La solution : un « Waze des prix du souk ».<br>Chaque citoyen signale ce qu'il voit, tout le monde compare.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-n="3">
+  <h1><small>Fonctionnalités</small>Trois acteurs, un seul objectif : le juste prix</h1>
+  <div class="cartes">
+    <div class="carte"><h3>👀 Visiteur</h3><p>Prix moyens de la semaine, filtres par ville et catégorie, plus fortes hausses et baisses, détail d'un produit avec courbe, prix par marché et <b>marché le moins cher</b>.</p></div>
+    <div class="carte"><h3>✍️ Membre</h3><p>Signale un prix en 10 secondes, modifie ou supprime ses relevés, signale un prix suspect.</p></div>
+    <div class="carte"><h3>🛡️ Admin</h3><p>Gère les produits et les marchés (CRUD), modère les relevés signalés.</p></div>
+  </div>
+  <p style="margin-top:8mm">Règles métier : prix stockés en <strong>millimes</strong> · prix refusé s'il dépasse <strong>×3 la moyenne</strong> · pas de date future · seul l'auteur modifie son relevé.</p>
+</section>
+
+<section class="slide" data-n="4">
+  <h1><small>Démonstration</small>L'application</h1>
+  <div class="grille" style="grid-template-columns: 1.15fr 1fr">
+    <img src="../docs/captures/accueil.png" style="max-height:112mm; object-fit:cover; object-position:top">
+    <img src="../docs/captures/produit.png" style="max-height:112mm; object-fit:cover; object-position:top">
+  </div>
+</section>
+
+<section class="slide" data-n="5">
+  <h1><small>Architecture</small>3 conteneurs, une commande</h1>
+  <div class="flux">
+    <div class="boite">Navigateur<span>:4200</span></div><span class="fleche">→</span>
+    <div class="boite">frontend<span>Angular 22 + Nginx</span></div><span class="fleche">→ /api →</span>
+    <div class="boite">api<span>NestJS 12 · Swagger</span></div><span class="fleche">→</span>
+    <div class="boite">db<span>PostgreSQL 17</span></div>
+  </div>
+  <ul>
+    <li><code>docker compose up --build</code> lance tout ; la base est remplie de <strong>données de démonstration</strong></li>
+    <li>Dockerfile frontend <strong>multi-étapes</strong> : Node (compilation) puis Nginx (service des fichiers)</li>
+    <li>Nginx transmet <code>/api</code> à l'API : pas d'URL codée en dur, pas de CORS en production</li>
+    <li><strong>CI GitHub Actions</strong> : tests, puis démarrage Docker vérifié automatiquement à chaque push</li>
+  </ul>
+</section>
+
+<section class="slide" data-n="6">
+  <h1><small>API REST</small>24 endpoints documentés dans Swagger</h1>
+  <div class="grille" style="grid-template-columns: 1fr 1.1fr">
+    <table>
+      <tr><th>Ressource</th><th>Accès</th></tr>
+      <tr><td>Produits (CRUD)</td><td>lecture publique, écriture admin</td></tr>
+      <tr><td>Marchés (CRUD)</td><td>lecture publique, écriture admin</td></tr>
+      <tr><td>Relevés (CRUD + signalement)</td><td>membre auteur, admin</td></tr>
+      <tr><td>Statistiques</td><td>public</td></tr>
+      <tr><td>Auth (JWT)</td><td>inscription, connexion, profil</td></tr>
+    </table>
+    <img src="../docs/captures/swagger.png" style="max-height:108mm; object-fit:cover; object-position:top">
+  </div>
+</section>
+
+<section class="slide" data-n="7">
+  <h1><small>Angular</small>Tous les principes exigés… et les bonus</h1>
+  <table>
+    <tr><th>Principe</th><th>Dans 9adech ?</th></tr>
+    <tr><td>Composants @Input / @Output</td><td><code>PrixCardComponent</code> (apercu → selectionner), <code>RelevesTableComponent</code> réutilisé sur 4 pages</td></tr>
+    <tr><td>Directives et pipes</td><td><code>@if</code>, <code>@for</code>, <code>@switch</code> · pipes <code>dinar</code> (2800 → 2,800 DT/kg) et <code>tendance</code> (↑ +4,2 %)</td></tr>
+    <tr><td>Services et DI, HttpClient</td><td>Un service par ressource, CRUD complet (GET, POST, PATCH, DELETE)</td></tr>
+    <tr><td>Routage et paramètres</td><td><code>/produits/:id?ville=</code>, chargement à la demande, page 404</td></tr>
+    <tr><td>Formulaires réactifs</td><td>Validateurs personnalisés <code>prixPlausible</code>, <code>dateNonFuture</code>, <code>motsDePasseIdentiques</code></td></tr>
+    <tr><td>Signals</td><td><code>PrixStore</code> : <code>signal()</code> + <code>computed()</code> ; <code>rxResource</code></td></tr>
+    <tr><td><b>Bonus</b> guards et interceptors</td><td><code>authGuard</code> (avec retour à la page demandée), <code>adminGuard</code> · jeton JWT + erreurs centralisées</td></tr>
+  </table>
+</section>
+
+<section class="slide" data-n="8">
+  <h1><small>Zoom technique</small>Le validateur « prix plausible »</h1>
+  <div class="grille">
+    <ul>
+      <li>On choisit un produit → son <strong>prix moyen</strong> est chargé dans un <em>signal</em></li>
+      <li>Le validateur lit ce signal : le prix saisi est <strong>revalidé automatiquement</strong></li>
+      <li>Message clair : « devrait être entre 0,716 et 6,447 DT »</li>
+      <li>La <strong>même règle côté API</strong> : le client améliore l'expérience, le serveur fait autorité</li>
+    </ul>
+    <div class="carte" style="font-family:Consolas,monospace;font-size:10.5pt;white-space:pre;line-height:1.5">prix: [null, [
+  Validators.required,
+  Validators.min(0.001),
+  prixPlausibleValidator(
+    () =&gt; this.moyenne()   // signal
+  ),
+]]
+
+// ⚠ 15 DT le kilo de tomates ?
+// → { prixPlausible: { min: 0.716,
+//                      max: 6.447 } }</div>
+  </div>
+</section>
+
+<section class="slide" data-n="9">
+  <h1><small>Qualité</small>Testé, vérifié, organisé</h1>
+  <div class="chiffres">
+    <div class="chiffre"><b>61</b><span>tests unitaires<br>(28 API, 33 Angular)</span></div>
+    <div class="chiffre"><b>24</b><span>endpoints<br>documentés</span></div>
+    <div class="chiffre"><b>18</b><span>Issues dans<br>le Kanban</span></div>
+    <div class="chiffre"><b>12</b><span>Pull Requests<br>fusionnées</span></div>
+  </div>
+  <ul style="margin-top:8mm">
+    <li>Tests de services (<code>HttpTestingController</code>), de composants, de pipes, de validateurs, de guards et d'interceptors</li>
+    <li>Scénario de bout en bout sur un vrai PostgreSQL : 33 appels, tous les codes HTTP attendus</li>
+    <li>Une branche par fonctionnalité → Pull Request → <code>Closes #n</code> → la carte du Kanban passe à « Terminé »</li>
+  </ul>
+</section>
+
+<section class="slide" data-n="10">
+  <h1><small>Bilan</small>Difficultés et perspectives</h1>
+  <div class="grille">
+    <div>
+      <h3 style="color:var(--orange);margin-top:0">Difficultés</h3>
+      <ul>
+        <li>Pas de Docker en local → validation automatisée par la CI</li>
+        <li>Chemins Windows trop longs → passage de SCSS à CSS</li>
+        <li>Fuite de l'e-mail des auteurs détectée en test → corrigée</li>
+        <li>Angular sans Zone.js → tout l'état en Signals</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="color:var(--vert);margin-top:0">Perspectives</h3>
+      <ul>
+        <li>Géolocalisation des marchés proches</li>
+        <li>Alertes de prix</li>
+        <li>Photo du prix comme preuve, réputation des contributeurs</li>
+        <li>PWA hors ligne pour signaler depuis le marché</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide titre" data-n="">
+  <p class="nom" style="font-size:48pt">Merci ! Des questions ?</p>
+  <p class="sous">Démonstration en direct : <code>docker compose up --build</code> → http://localhost:4200</p>
+  <p style="font-size:13pt">github.com/Rasslenedilou/dilou-rasslene-9adech</p>
+</section>
+
+</body>
+</html>

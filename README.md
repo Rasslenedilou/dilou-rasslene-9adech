@@ -222,3 +222,10 @@ dilou-rasslene-9adech/
 - Bibliothèques : `@nestjs/swagger`, `@nestjs/typeorm`, `@nestjs/jwt`, `bcryptjs`, `class-validator`, `pg`
 - Les prix des données de démonstration sont des ordres de grandeur fictifs, générés automatiquement
 - **Assistance IA** : Claude (Anthropic) a été utilisé pour accélérer l'écriture du code et de la documentation ; l'ensemble du code a été relu, testé et peut être expliqué par l'auteur
+
+---
+
+## Livrables
+
+- Rapport : [`rapport/rapport.pdf`](rapport/rapport.pdf) (source modifiable : `rapport/rapport.html`)
+- Support de soutenance : [`presentation/presentation.pdf`](presentation/presentation.pdf) (source : `presentation/presentation.html`)
