@@ -1,15 +1,18 @@
+# Lance toute l'application : docker compose up --build
+# Les valeurs viennent du fichier .env (copie de .env.example).
+# Sans fichier .env, des valeurs par défaut de développement sont utilisées.
 services:
   db:
     image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${DB_USER}
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
-      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER:-qadech}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change-moi}
+      POSTGRES_DB: ${DB_NAME:-qadech}
     volumes:
       - db-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-qadech} -d ${DB_NAME:-qadech}"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -21,14 +24,14 @@ services:
       PORT: 3000
       DB_HOST: db
       DB_PORT: 5432
-      DB_USER: ${DB_USER}
-      DB_PASSWORD: ${DB_PASSWORD}
-      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER:-qadech}
+      DB_PASSWORD: ${DB_PASSWORD:-change-moi}
+      DB_NAME: ${DB_NAME:-qadech}
       DB_SYNCHRONIZE: ${DB_SYNCHRONIZE:-true}
       SEED_DEMO: ${SEED_DEMO:-true}
-      JWT_SECRET: ${JWT_SECRET}
-      ADMIN_EMAIL: ${ADMIN_EMAIL}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:-secret-de-developpement-a-changer}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@9adech.tn}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-change-moi}
       CORS_ORIGIN: http://localhost:${FRONTEND_PORT:-4200}
     ports:
       - "${API_PORT:-3000}:3000"
