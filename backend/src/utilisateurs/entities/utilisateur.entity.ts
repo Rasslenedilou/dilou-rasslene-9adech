@@ -14,7 +14,8 @@ export class Utilisateur {
   id: number;
 
   @ApiProperty({ example: 'amira@exemple.tn' })
-  @Column({ length: 120, unique: true })
+  /** Exclu des requêtes par défaut pour ne pas exposer l'e-mail des auteurs de relevés. */
+  @Column({ length: 120, unique: true, select: false })
   email: string;
 
   @ApiProperty({ example: 'Amira' })
