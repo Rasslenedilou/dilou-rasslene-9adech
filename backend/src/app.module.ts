@@ -3,6 +3,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { ProduitsModule } from './produits/produits.module.js';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { AppService } from './app.service.js';
         synchronize: config.get<string>('DB_SYNCHRONIZE', 'true') === 'true',
       }),
     }),
+    ProduitsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
