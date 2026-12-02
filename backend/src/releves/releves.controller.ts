@@ -29,9 +29,10 @@ import {
   Public,
   UtilisateurCourant,
 } from '../auth/decorators/auth.decorators.js';
-import { CreateReleveDto, QueryReleveDto, QueryStatistiquesDto, UpdateReleveDto } from './dto/releve.dto.js';
+import { CreateReleveDto, QueryReleveDto, QueryCarteDto, QueryStatistiquesDto, UpdateReleveDto } from './dto/releve.dto.js';
 import { RelevePrix } from './entities/releve-prix.entity.js';
 import { RelevesService } from './releves.service.js';
+import { DonneesCarte } from './carte.js';
 import { ApercuProduit, StatistiquesProduit } from './statistiques.js';
 
 const PARAM_ID = { name: 'id', description: 'Identifiant du relevé', example: 1 };
@@ -145,6 +146,22 @@ export class StatistiquesController {
   @ApiOkResponse({ description: 'Aperçu par produit', type: [ApercuProduit] })
   apercu(@Query() query: QueryStatistiquesDto): Promise<ApercuProduit[]> {
     return this.relevesService.apercu(query);
+  }
+
+  @Public()
+  @Get('carte')
+  @ApiOperation({
+    summary: 'Données de la carte de Tunisie',
+    description:
+      'Avec produitId : prix moyen (30 jours) du produit dans chaque ville et chaque marché. ' +
+      'Sans produitId : indice de prix de chaque ville et marché, tous produits confondus (100 = moyenne nationale, 90 = 10 % moins cher). ' +
+      'Les villes et les marchés sont triés du moins cher au plus cher, avec leurs coordonnées GPS.',
+  })
+  @ApiOkResponse({ description: 'Données de la carte', type: DonneesCarte })
+  @ApiBadRequestResponse({ description: 'produitId invalide' })
+  @ApiNotFoundResponse({ description: 'Produit introuvable' })
+  carte(@Query() query: QueryCarteDto): Promise<DonneesCarte> {
+    return this.relevesService.carte(query);
   }
 
   @Public()
