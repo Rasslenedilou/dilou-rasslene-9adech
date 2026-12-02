@@ -48,8 +48,7 @@ jobs:
     needs: [backend, frontend]
     steps:
       - uses: actions/checkout@v4
-      - name: Préparer le fichier .env
-        run: cp .env.example .env
+      # Sans fichier .env : on vérifie que la commande seule suffit, comme sur la machine du correcteur.
       - name: Construire et démarrer les conteneurs
         run: docker compose up --build -d
       - name: Attendre que l'application réponde
