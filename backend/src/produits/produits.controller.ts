@@ -1,3 +1,4 @@
+import { AdminSeulement, Public } from '../auth/decorators/auth.decorators.js';
 import {
   Body,
   Controller,
@@ -37,6 +38,7 @@ import { ProduitsService } from './produits.service.js';
 export class ProduitsController {
   constructor(private readonly produitsService: ProduitsService) {}
 
+  @Public()
   @Get()
   @ApiOperation({
     summary: 'Lister les produits',
@@ -48,6 +50,7 @@ export class ProduitsController {
     return this.produitsService.findAll(query);
   }
 
+  @Public()
   @Get(':id')
   @ApiOperation({ summary: "Consulter un produit", description: "Renvoie le détail d'un produit." })
   @ApiParam({ name: 'id', description: 'Identifiant du produit', example: 1 })
@@ -58,6 +61,7 @@ export class ProduitsController {
     return this.produitsService.findOne(id);
   }
 
+  @AdminSeulement()
   @Post()
   @ApiOperation({ summary: 'Créer un produit', description: 'Ajoute un produit au référentiel.' })
   @ApiCreatedResponse({ description: 'Produit créé', type: Produit })
@@ -67,6 +71,7 @@ export class ProduitsController {
     return this.produitsService.create(dto);
   }
 
+  @AdminSeulement()
   @Patch(':id')
   @ApiOperation({
     summary: 'Modifier un produit',
@@ -81,6 +86,7 @@ export class ProduitsController {
     return this.produitsService.update(id, dto);
   }
 
+  @AdminSeulement()
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({

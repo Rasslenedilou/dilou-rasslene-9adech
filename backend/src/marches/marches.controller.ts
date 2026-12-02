@@ -1,3 +1,4 @@
+import { AdminSeulement, Public } from '../auth/decorators/auth.decorators.js';
 import {
   Body,
   Controller,
@@ -30,6 +31,7 @@ import { MarchesService } from './marches.service.js';
 export class MarchesController {
   constructor(private readonly marchesService: MarchesService) {}
 
+  @Public()
   @Get()
   @ApiOperation({
     summary: 'Lister les marchés',
@@ -40,6 +42,7 @@ export class MarchesController {
     return this.marchesService.findAll(query);
   }
 
+  @Public()
   @Get('villes')
   @ApiOperation({ summary: 'Lister les villes', description: 'Renvoie les villes qui ont au moins un marché.' })
   @ApiOkResponse({ description: 'Liste des villes', schema: { example: ['Sfax', 'Sousse', 'Tunis'] } })
@@ -47,6 +50,7 @@ export class MarchesController {
     return this.marchesService.villes();
   }
 
+  @Public()
   @Get(':id')
   @ApiOperation({ summary: 'Consulter un marché', description: "Renvoie le détail d'un marché." })
   @ApiParam({ name: 'id', description: 'Identifiant du marché', example: 1 })
@@ -57,6 +61,7 @@ export class MarchesController {
     return this.marchesService.findOne(id);
   }
 
+  @AdminSeulement()
   @Post()
   @ApiOperation({ summary: 'Créer un marché', description: 'Ajoute un marché.' })
   @ApiCreatedResponse({ description: 'Marché créé', type: Marche })
@@ -65,6 +70,7 @@ export class MarchesController {
     return this.marchesService.create(dto);
   }
 
+  @AdminSeulement()
   @Patch(':id')
   @ApiOperation({ summary: 'Modifier un marché', description: 'Modifie un ou plusieurs champs du marché.' })
   @ApiParam({ name: 'id', description: 'Identifiant du marché', example: 1 })
@@ -75,6 +81,7 @@ export class MarchesController {
     return this.marchesService.update(id, dto);
   }
 
+  @AdminSeulement()
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Supprimer un marché', description: 'Supprime le marché et tous ses relevés de prix.' })

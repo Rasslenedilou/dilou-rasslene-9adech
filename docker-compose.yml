@@ -26,6 +26,8 @@ services:
       DB_NAME: ${DB_NAME}
       DB_SYNCHRONIZE: ${DB_SYNCHRONIZE:-true}
       JWT_SECRET: ${JWT_SECRET}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
       CORS_ORIGIN: http://localhost:${FRONTEND_PORT:-4200}
     ports:
       - "${API_PORT:-3000}:3000"
