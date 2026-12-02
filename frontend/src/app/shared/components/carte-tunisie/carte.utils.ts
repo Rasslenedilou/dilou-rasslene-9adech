@@ -28,3 +28,28 @@ const dinar = new DinarPipe();
 export function libelleValeur(valeur: number, ecart: number, mode: ModeCarte, unite?: UniteProduit): string {
   return mode === 'PRIX' ? dinar.transform(valeur, unite) : texteEcart(ecart);
 }
+
+/** Distance (en degrés) en dessous de laquelle deux villes sont jugées « proches » sur la carte. */
+const DISTANCE_PROCHE = 0.8;
+
+/**
+ * Côté où placer l'étiquette d'une ville : au-dessus si elle est isolée,
+ * sinon du côté opposé à sa voisine la plus proche (ex. Tunis à gauche, Ariana à droite).
+ */
+export function directionEtiquette(
+  ville: { ville: string; latitude: number; longitude: number },
+  villes: { ville: string; latitude: number; longitude: number }[],
+): 'top' | 'left' | 'right' {
+  let voisine: (typeof villes)[number] | null = null;
+  let distanceMin = Infinity;
+  for (const autre of villes) {
+    if (autre.ville === ville.ville) continue;
+    const d = Math.hypot(autre.latitude - ville.latitude, autre.longitude - ville.longitude);
+    if (d < distanceMin) {
+      distanceMin = d;
+      voisine = autre;
+    }
+  }
+  if (!voisine || distanceMin > DISTANCE_PROCHE) return 'top';
+  return ville.longitude <= voisine.longitude ? 'left' : 'right';
+}

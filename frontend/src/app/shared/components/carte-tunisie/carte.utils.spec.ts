@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { StatistiquesService } from '../../../core/services/api.services';
-import { couleurEcart, libelleValeur, texteEcart } from './carte.utils';
+import { couleurEcart, directionEtiquette, libelleValeur, texteEcart } from './carte.utils';
 
 describe('Carte : utilitaires', () => {
   it('colore en vert ce qui est moins cher, en rouge ce qui est plus cher', () => {
@@ -25,6 +25,21 @@ describe('Carte : utilitaires', () => {
   it('affiche un prix en mode PRIX et un écart en mode INDICE', () => {
     expect(libelleValeur(2150, -2, 'PRIX', 'KG')).toBe('2,150 DT/kg');
     expect(libelleValeur(92, -8, 'INDICE')).toBe('−8 %');
+  });
+});
+
+describe('directionEtiquette', () => {
+  const tunis = { ville: 'Tunis', latitude: 36.81, longitude: 10.18 };
+  const ariana = { ville: 'Ariana', latitude: 36.86, longitude: 10.2 };
+  const sfax = { ville: 'Sfax', latitude: 34.74, longitude: 10.76 };
+
+  it('place les étiquettes de deux villes proches de part et d’autre', () => {
+    expect(directionEtiquette(tunis, [tunis, ariana, sfax])).toBe('left');
+    expect(directionEtiquette(ariana, [tunis, ariana, sfax])).toBe('right');
+  });
+
+  it('place au-dessus l’étiquette d’une ville isolée', () => {
+    expect(directionEtiquette(sfax, [tunis, ariana, sfax])).toBe('top');
   });
 });
 

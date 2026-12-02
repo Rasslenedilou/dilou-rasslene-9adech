@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import * as L from 'leaflet';
 import { ModeCarte, UniteProduit, VilleCarte } from '../../../models/models';
-import { couleurEcart, libelleValeur } from './carte.utils';
+import { couleurEcart, directionEtiquette, libelleValeur } from './carte.utils';
 
 /** Vue d'ensemble de la Tunisie (du nord de Bizerte au sud de Tataouine). */
 const LIMITES_TUNISIE = L.latLngBounds([30.2, 7.5], [37.6, 11.7]);
@@ -46,20 +46,23 @@ export class CarteTunisieComponent implements AfterViewInit, OnChanges, OnDestro
   private readonly calqueMarches = L.layerGroup();
 
   ngAfterViewInit(): void {
+    // Vue initiale : toute la Tunisie, en attendant les données.
     const sombre = matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
     this.carte = L.map(this.conteneur.nativeElement, {
       zoomSnap: 0.5,
       minZoom: 5.5,
       maxBounds: LIMITES_TUNISIE.pad(0.4),
     });
-    L.tileLayer(`https://{s}.basemaps.cartocdn.com/${sombre ? 'dark' : 'light'}_all/{z}/{x}/{y}{r}.png`, {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
-      subdomains: 'abcd',
-      maxZoom: 18,
+    // Fond OpenStreetMap (gratuit, sans clé) ; en thème sombre, ses couleurs sont inversées en CSS.
+    this.conteneur.nativeElement.classList.toggle('sombre', sombre);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 19,
     }).addTo(this.carte);
     this.calqueVilles.addTo(this.carte);
     this.calqueMarches.addTo(this.carte);
     // Clic sur le fond de carte : retour à la vue d'ensemble.
+    this.carte.fitBounds(LIMITES_TUNISIE);
     this.carte.on('click', () => this.villeSelectionnee && this.villeChoisie.emit(null));
     this.dessiner();
   }
@@ -80,17 +83,22 @@ export class CarteTunisieComponent implements AfterViewInit, OnChanges, OnDestro
 
     for (const ville of this.villes) {
       const selectionnee = ville.ville === this.villeSelectionnee;
+      const rayon = 12 + 14 * Math.sqrt(ville.nombreReleves / maxReleves);
+      // Étiquette à gauche ou à droite si une autre ville est proche, pour éviter les chevauchements.
+      const direction = directionEtiquette(ville, this.villes);
+      const decalage: L.PointExpression =
+        direction === 'left' ? [-rayon, 0] : direction === 'right' ? [rayon, 0] : [0, -rayon];
       const bulle = L.circleMarker([ville.latitude, ville.longitude], {
-        radius: 12 + 14 * Math.sqrt(ville.nombreReleves / maxReleves),
+        radius: rayon,
         color: selectionnee ? '#1c1917' : '#ffffff',
         weight: selectionnee ? 3 : 2,
         fillColor: couleurEcart(ville.ecart),
         fillOpacity: this.villeSelectionnee && !selectionnee ? 0.35 : 0.85,
       })
-        .bindTooltip(`<strong>${echapper(ville.ville)}</strong><br>${libelleValeur(ville.valeur, ville.ecart, this.mode, this.unite)}`, {
+        .bindTooltip(`<strong>${echapper(ville.ville)}</strong><br>${libelleValeur(ville.valeur, ville.ecart, this.mode)}`, {
           permanent: true,
-          direction: 'top',
-          offset: [0, -10],
+          direction,
+          offset: decalage,
           className: 'etiquette-ville',
         })
         .on('click', (e) => {
@@ -120,13 +128,16 @@ export class CarteTunisieComponent implements AfterViewInit, OnChanges, OnDestro
     this.cadrer();
   }
 
-  /** Zoome sur la ville sélectionnée, sinon affiche toute la Tunisie. */
+  /** Zoome sur la ville sélectionnée, sinon sur l'ensemble des villes qui ont des relevés. */
   private cadrer(): void {
     const ville = this.villes.find((v) => v.ville === this.villeSelectionnee);
     if (ville) {
       this.carte!.flyTo([ville.latitude, ville.longitude], 12, { duration: 0.8 });
     } else {
-      this.carte!.fitBounds(LIMITES_TUNISIE, { padding: [10, 10] });
+      // Pendant un chargement la liste est vide : on garde la vue actuelle.
+      if (this.villes.length === 0) return;
+      const limites = L.latLngBounds(this.villes.map((v) => [v.latitude, v.longitude] as L.LatLngTuple));
+      this.carte!.fitBounds(limites, { padding: [60, 60], maxZoom: 9, animate: false });
     }
   }
 }
