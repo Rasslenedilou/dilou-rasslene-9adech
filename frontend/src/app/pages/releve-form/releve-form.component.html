@@ -1,0 +1,78 @@
+<div class="conteneur page">
+  <form class="carte formulaire pile" [formGroup]="form" (ngSubmit)="valider()" novalidate>
+    <h1>{{ modeModification ? 'Modifier mon relevé' : 'Signaler un prix' }}</h1>
+    <p class="doux">Indiquez le prix que vous avez vu, pour aider les autres à acheter au juste prix.</p>
+
+    <div class="champ">
+      <label for="produit">Produit</label>
+      <select id="produit" formControlName="produitId">
+        <option [ngValue]="null" disabled>Choisissez un produit</option>
+        @for (p of produits(); track p.id) {
+          <option [ngValue]="p.id">{{ p.nom }}</option>
+        }
+      </select>
+      @if (form.controls.produitId.touched && form.controls.produitId.invalid) {
+        <span class="erreur-champ">Choisissez un produit.</span>
+      }
+    </div>
+
+    <div class="champ">
+      <label for="marche">Marché</label>
+      <select id="marche" formControlName="marcheId">
+        <option [ngValue]="null" disabled>Choisissez un marché</option>
+        @for (groupe of store.marchesParVille(); track groupe.ville) {
+          <optgroup [label]="groupe.ville">
+            @for (m of groupe.marches; track m.id) {
+              <option [ngValue]="m.id">{{ m.nom }}</option>
+            }
+          </optgroup>
+        }
+      </select>
+      @if (form.controls.marcheId.touched && form.controls.marcheId.invalid) {
+        <span class="erreur-champ">Choisissez un marché.</span>
+      }
+    </div>
+
+    <div class="deux">
+      <div class="champ">
+        <label for="prix">
+          Prix en dinars
+          @if (produitChoisi(); as p) { <span class="doux">({{ p.unite | unite }})</span> }
+        </label>
+        <input id="prix" type="number" inputmode="decimal" step="0.001" min="0" placeholder="2.800" formControlName="prix" />
+        @let prix = form.controls.prix;
+        @if (prix.touched && prix.hasError('required')) {
+          <span class="erreur-champ">Le prix est obligatoire.</span>
+        } @else if (prix.touched && (prix.hasError('min') || prix.hasError('max'))) {
+          <span class="erreur-champ">Le prix doit être compris entre 0,001 et 1000 DT.</span>
+        } @else if (prix.hasError('prixPlausible')) {
+          @let e = prix.getError('prixPlausible');
+          <span class="erreur-champ">
+            Ce prix semble anormal : il devrait être entre {{ e.min * 1000 | dinar }} et {{ e.max * 1000 | dinar }}.
+          </span>
+        }
+      </div>
+
+      <div class="champ">
+        <label for="date">Date</label>
+        <input id="date" type="date" formControlName="dateReleve" [max]="aujourdHui" />
+        @if (form.controls.dateReleve.hasError('dateFuture')) {
+          <span class="erreur-champ">La date ne peut pas être dans le futur.</span>
+        } @else if (form.controls.dateReleve.touched && form.controls.dateReleve.invalid) {
+          <span class="erreur-champ">La date est obligatoire.</span>
+        }
+      </div>
+    </div>
+
+    @if (moyenne(); as m) {
+      <p class="indice petit">💡 Prix moyen récent de ce produit : <strong>{{ m | dinar }}</strong></p>
+    }
+
+    <div class="ligne">
+      <button class="bouton" type="submit" [disabled]="envoi()">
+        {{ envoi() ? 'Envoi…' : modeModification ? 'Enregistrer' : 'Partager ce prix' }}
+      </button>
+      <a class="bouton secondaire" [routerLink]="modeModification ? '/mes-releves' : '/'">Annuler</a>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,130 @@
+<div class="conteneur page pile">
+  <h1>Administration</h1>
+
+  <div class="onglets" role="tablist">
+    <button type="button" role="tab" [class.actif]="onglet() === 'produits'" (click)="onglet.set('produits')">
+      Produits ({{ produits().length }})
+    </button>
+    <button type="button" role="tab" [class.actif]="onglet() === 'marches'" (click)="onglet.set('marches')">
+      Marchés ({{ marches().length }})
+    </button>
+    <button type="button" role="tab" [class.actif]="onglet() === 'signales'" (click)="onglet.set('signales')">
+      Signalés @if (signales().length) { <span class="badge hausse">{{ signales().length }}</span> }
+    </button>
+  </div>
+
+  @switch (onglet()) {
+    @case ('produits') {
+      <form class="carte form-admin" [formGroup]="formProduit" (ngSubmit)="enregistrerProduit()" novalidate>
+        <div class="champ">
+          <label for="p-nom">Nom</label>
+          <input id="p-nom" formControlName="nom" placeholder="Fenouil" />
+          @if (formProduit.controls.nom.touched && formProduit.controls.nom.invalid) {
+            <span class="erreur-champ">Nom obligatoire.</span>
+          }
+        </div>
+        <div class="champ">
+          <label for="p-cat">Catégorie</label>
+          <select id="p-cat" formControlName="categorie">
+            @for (c of categories; track c) { <option [value]="c">{{ c | categorie }}</option> }
+          </select>
+        </div>
+        <div class="champ">
+          <label for="p-unite">Unité</label>
+          <select id="p-unite" formControlName="unite">
+            @for (u of unites; track u) { <option [value]="u">{{ u | unite }}</option> }
+          </select>
+        </div>
+        <div class="ligne">
+          <button class="bouton" type="submit">{{ produitEnEdition() ? 'Enregistrer' : 'Ajouter' }}</button>
+          @if (produitEnEdition()) {
+            <button class="bouton secondaire" type="button" (click)="annulerProduit()">Annuler</button>
+          }
+        </div>
+      </form>
+
+      <div class="carte tableau-conteneur">
+        <table>
+          <thead><tr><th>Produit</th><th>Catégorie</th><th>Unité</th><th></th></tr></thead>
+          <tbody>
+            @for (p of produits(); track p.id) {
+              <tr>
+                <td><strong>{{ p.nom }}</strong></td>
+                <td>{{ p.categorie | categorie }}</td>
+                <td>{{ p.unite | unite }}</td>
+                <td class="actions">
+                  <button type="button" class="bouton secondaire petit" (click)="editerProduit(p)">Modifier</button>
+                  <button type="button" class="bouton danger petit" (click)="supprimerProduit(p)">Supprimer</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    @case ('marches') {
+      <form class="carte form-admin" [formGroup]="formMarche" (ngSubmit)="enregistrerMarche()" novalidate>
+        <div class="champ">
+          <label for="m-nom">Nom</label>
+          <input id="m-nom" formControlName="nom" placeholder="Marché de Monastir" />
+          @if (formMarche.controls.nom.touched && formMarche.controls.nom.invalid) {
+            <span class="erreur-champ">Nom obligatoire.</span>
+          }
+        </div>
+        <div class="champ">
+          <label for="m-ville">Ville</label>
+          <input id="m-ville" formControlName="ville" placeholder="Monastir" />
+          @if (formMarche.controls.ville.touched && formMarche.controls.ville.invalid) {
+            <span class="erreur-champ">Ville obligatoire.</span>
+          }
+        </div>
+        <div class="champ">
+          <label for="m-gouv">Gouvernorat</label>
+          <input id="m-gouv" formControlName="gouvernorat" placeholder="Monastir" />
+          @if (formMarche.controls.gouvernorat.touched && formMarche.controls.gouvernorat.invalid) {
+            <span class="erreur-champ">Gouvernorat obligatoire.</span>
+          }
+        </div>
+        <div class="ligne">
+          <button class="bouton" type="submit">{{ marcheEnEdition() ? 'Enregistrer' : 'Ajouter' }}</button>
+          @if (marcheEnEdition()) {
+            <button class="bouton secondaire" type="button" (click)="annulerMarche()">Annuler</button>
+          }
+        </div>
+      </form>
+
+      <div class="carte tableau-conteneur">
+        <table>
+          <thead><tr><th>Marché</th><th>Ville</th><th>Gouvernorat</th><th></th></tr></thead>
+          <tbody>
+            @for (m of marches(); track m.id) {
+              <tr>
+                <td><strong>{{ m.nom }}</strong></td>
+                <td>{{ m.ville }}</td>
+                <td>{{ m.gouvernorat }}</td>
+                <td class="actions">
+                  <button type="button" class="bouton secondaire petit" (click)="editerMarche(m)">Modifier</button>
+                  <button type="button" class="bouton danger petit" (click)="supprimerMarche(m)">Supprimer</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    @case ('signales') {
+      <div class="carte">
+        <p class="doux petit">Relevés signalés par les membres : ils sont exclus des statistiques jusqu'à validation.</p>
+        <app-releves-table
+          [releves]="signales()"
+          [peutModerer]="true"
+          messageVide="Aucun relevé signalé. 🎉"
+          (valider)="validerReleve($event)"
+          (supprimer)="supprimerReleve($event)"
+        />
+      </div>
+    }
+  }
+</div>

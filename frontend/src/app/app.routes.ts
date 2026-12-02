@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { adminGuard, authGuard, inviteGuard } from './core/guards/guards';
 
 /**
  * Routes de l'application. Chaque page est chargée à la demande (loadComponent)
@@ -24,6 +25,42 @@ export const routes: Routes = [
     path: 'marches/:id',
     title: 'Marché — 9adech ?',
     loadComponent: () => import('./pages/marche-detail/marche-detail.component').then((m) => m.MarcheDetailComponent),
+  },
+  {
+    path: 'releves/nouveau',
+    title: 'Signaler un prix — 9adech ?',
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/releve-form/releve-form.component').then((m) => m.ReleveFormComponent),
+  },
+  {
+    path: 'releves/:id/modifier',
+    title: 'Modifier un relevé — 9adech ?',
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/releve-form/releve-form.component').then((m) => m.ReleveFormComponent),
+  },
+  {
+    path: 'mes-releves',
+    title: 'Mes relevés — 9adech ?',
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/mes-releves/mes-releves.component').then((m) => m.MesRelevesComponent),
+  },
+  {
+    path: 'admin',
+    title: 'Administration — 9adech ?',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./pages/admin/admin.component').then((m) => m.AdminComponent),
+  },
+  {
+    path: 'connexion',
+    title: 'Connexion — 9adech ?',
+    canActivate: [inviteGuard],
+    loadComponent: () => import('./pages/connexion/connexion.component').then((m) => m.ConnexionComponent),
+  },
+  {
+    path: 'inscription',
+    title: 'Inscription — 9adech ?',
+    canActivate: [inviteGuard],
+    loadComponent: () => import('./pages/inscription/inscription.component').then((m) => m.InscriptionComponent),
   },
   {
     path: '**',
