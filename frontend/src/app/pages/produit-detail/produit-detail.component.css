@@ -1,0 +1,44 @@
+.ville {
+  max-width: 280px;
+}
+
+.chiffres {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.chiffre {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.chiffre strong {
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.principal strong {
+  font-size: 2rem;
+  color: var(--primaire);
+}
+
+.principal .badge {
+  align-self: flex-start;
+}
+
+.conseil {
+  background: var(--accent-clair);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.deux-colonnes {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+h2 {
+  font-size: 1.15rem;
+}

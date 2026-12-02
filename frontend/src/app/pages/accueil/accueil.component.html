@@ -1,0 +1,79 @@
+<section class="hero">
+  <div class="conteneur">
+    <p class="surtitre">قداش ؟</p>
+    <h1>Combien ça coûte <em>vraiment</em> au marché ?</h1>
+    <p class="intro">
+      Les prix relevés par les citoyens dans les marchés tunisiens.
+      Comparez avant d'acheter, partagez ce que vous voyez.
+    </p>
+    <div class="ligne">
+      <a class="bouton" routerLink="/releves/nouveau">+ Signaler un prix</a>
+      <span class="petit doux">{{ store.nombreReleves() }} relevés ces 30 derniers jours</span>
+    </div>
+  </div>
+</section>
+
+<div class="conteneur page pile">
+  <div class="carte filtres">
+    <div class="champ">
+      <label for="ville">Ville</label>
+      <select id="ville" [ngModel]="store.ville()" (ngModelChange)="store.choisirVille($event)">
+        <option value="">Toute la Tunisie</option>
+        @for (ville of store.villes(); track ville) {
+          <option [value]="ville">{{ ville }}</option>
+        }
+      </select>
+    </div>
+    <div class="champ">
+      <label for="recherche">Produit</label>
+      <input id="recherche" type="search" placeholder="Tomate, huile d'olive…"
+             [ngModel]="store.recherche()" (ngModelChange)="store.recherche.set($event)" />
+    </div>
+  </div>
+
+  <div class="puces" role="group" aria-label="Catégories">
+    <button type="button" class="puce" [class.active]="store.categorie() === ''" (click)="store.categorie.set('')">Tout</button>
+    @for (c of categories; track c) {
+      <button type="button" class="puce" [class.active]="store.categorie() === c" (click)="store.categorie.set(c)">
+        {{ c | categorie }}
+      </button>
+    }
+  </div>
+
+  @if (store.plusFortesHausses().length || store.plusFortesBaisses().length) {
+    <div class="variations">
+      <div class="carte">
+        <h2 class="petit-titre">📈 Plus fortes hausses</h2>
+        @for (a of store.plusFortesHausses(); track a.produit.id) {
+          <button type="button" class="variation" (click)="ouvrirProduit(a.produit)">
+            <span>{{ a.produit.nom }}</span><span class="badge hausse">{{ a.tendance | tendance }}</span>
+          </button>
+        } @empty { <p class="petit doux">Aucune hausse cette semaine.</p> }
+      </div>
+      <div class="carte">
+        <h2 class="petit-titre">📉 Plus fortes baisses</h2>
+        @for (a of store.plusFortesBaisses(); track a.produit.id) {
+          <button type="button" class="variation" (click)="ouvrirProduit(a.produit)">
+            <span>{{ a.produit.nom }}</span><span class="badge baisse">{{ a.tendance | tendance }}</span>
+          </button>
+        } @empty { <p class="petit doux">Aucune baisse cette semaine.</p> }
+      </div>
+    </div>
+  }
+
+  <h2>Prix moyens cette semaine @if (store.ville()) { <span class="doux">à {{ store.ville() }}</span> }</h2>
+
+  @if (store.chargement()) {
+    <p class="chargement">Chargement des prix…</p>
+  } @else if (store.erreur()) {
+    <p class="vide">{{ store.erreur() }} <button class="bouton secondaire petit" (click)="store.chargerApercu()">Réessayer</button></p>
+  } @else {
+    <div class="grille">
+      @for (apercu of store.apercuFiltre(); track apercu.produit.id) {
+        <app-prix-card [apercu]="apercu" (selectionner)="ouvrirProduit($event)" />
+      } @empty {
+        <p class="vide">Aucun produit ne correspond à votre recherche.</p>
+      }
+    </div>
+  }
+</div>

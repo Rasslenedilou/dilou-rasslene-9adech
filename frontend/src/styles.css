@@ -1,1 +1,322 @@
-/* You can add global styles to this file, and also import other style files */
+/* ===== 9adech ? — styles globaux ===== */
+
+:root {
+  --fond: #faf7f2;
+  --surface: #ffffff;
+  --surface-2: #f3efe7;
+  --bordure: #e6dfd3;
+  --texte: #1c1917;
+  --texte-doux: #6b645c;
+  --primaire: #14532d;
+  --primaire-clair: #dcfce7;
+  --accent: #c2410c;
+  --accent-clair: #ffedd5;
+  --hausse: #b91c1c;
+  --hausse-fond: #fee2e2;
+  --baisse: #15803d;
+  --baisse-fond: #dcfce7;
+  --rayon: 14px;
+  --ombre: 0 1px 2px rgb(28 25 23 / 6%), 0 4px 14px rgb(28 25 23 / 6%);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #161412;
+    --surface: #211e1b;
+    --surface-2: #2a2622;
+    --bordure: #39332d;
+    --texte: #f5f1ea;
+    --texte-doux: #a8a097;
+    --primaire: #4ade80;
+    --primaire-clair: #14301f;
+    --accent: #fb923c;
+    --accent-clair: #3b2414;
+    --hausse: #f87171;
+    --hausse-fond: #3a1a1a;
+    --baisse: #4ade80;
+    --baisse-fond: #14301f;
+    --ombre: 0 1px 2px rgb(0 0 0 / 40%);
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Arabic', sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--primaire);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+}
+
+.conteneur {
+  width: min(1120px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+.page {
+  padding-block: 1.5rem 4rem;
+}
+
+.carte {
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  padding: 1.25rem;
+}
+
+.grille {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+
+.pile {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ligne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.entre {
+  justify-content: space-between;
+}
+
+.doux {
+  color: var(--texte-doux);
+}
+
+.petit {
+  font-size: 0.875rem;
+}
+
+/* ----- Boutons ----- */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--primaire);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.05s;
+}
+
+@media (prefers-color-scheme: dark) {
+  .bouton {
+    color: #0b1a10;
+  }
+}
+
+.bouton:hover {
+  filter: brightness(1.08);
+}
+
+.bouton:active {
+  transform: translateY(1px);
+}
+
+.bouton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.bouton.secondaire {
+  background: transparent;
+  color: var(--texte);
+  border-color: var(--bordure);
+}
+
+.bouton.danger {
+  background: var(--hausse);
+  color: #fff;
+}
+
+.bouton.petit {
+  min-height: 2rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+/* ----- Formulaires ----- */
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.champ label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+input,
+select {
+  font: inherit;
+  color: var(--texte);
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+  min-height: 2.6rem;
+  width: 100%;
+}
+
+input:focus,
+select:focus,
+.bouton:focus-visible,
+a:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--primaire) 35%, transparent);
+  outline-offset: 1px;
+}
+
+input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched {
+  border-color: var(--hausse);
+}
+
+.erreur-champ {
+  color: var(--hausse);
+  font-size: 0.85rem;
+}
+
+.aide {
+  color: var(--texte-doux);
+  font-size: 0.85rem;
+}
+
+/* ----- Puces, badges ----- */
+.puces {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.puce {
+  flex: none;
+  border: 1px solid var(--bordure);
+  background: var(--surface);
+  color: var(--texte);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.puce.active {
+  background: var(--primaire);
+  border-color: var(--primaire);
+  color: var(--surface);
+}
+
+.badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--surface-2);
+  color: var(--texte-doux);
+}
+
+.badge.hausse {
+  background: var(--hausse-fond);
+  color: var(--hausse);
+}
+
+.badge.baisse {
+  background: var(--baisse-fond);
+  color: var(--baisse);
+}
+
+.badge.accent {
+  background: var(--accent-clair);
+  color: var(--accent);
+}
+
+/* ----- Tableaux ----- */
+.tableau-conteneur {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--bordure);
+  vertical-align: middle;
+}
+
+th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--texte-doux);
+}
+
+td.nombre,
+th.nombre {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.vide {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--texte-doux);
+}
+
+.chargement {
+  padding: 2rem;
+  text-align: center;
+  color: var(--texte-doux);
+}
+
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

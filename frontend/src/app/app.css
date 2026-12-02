@@ -1,8 +1,103 @@
-.app-header {
-  padding: 1.5rem 1rem;
-  text-align: center;
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
 
-  h1 {
-    margin: 0;
+main {
+  flex: 1;
+}
+
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.75rem;
+}
+
+.logo {
+  font-size: 1.35rem;
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--texte);
+  white-space: nowrap;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+nav a:not(.bouton) {
+  color: var(--texte-doux);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a.actif,
+nav a:not(.bouton):hover {
+  color: var(--primaire);
+}
+
+.utilisateur {
+  color: var(--texte-doux);
+}
+
+.burger {
+  display: none;
+  background: none;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  color: var(--texte);
+  font-size: 1.3rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .burger {
+    display: block;
   }
+
+  nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    padding: 0.75rem 1rem 1rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--bordure);
+    box-shadow: var(--ombre);
+  }
+
+  nav.ouvert {
+    display: flex;
+  }
+
+  nav a:not(.bouton) {
+    padding: 0.6rem 0;
+  }
+}
+
+.pied {
+  border-top: 1px solid var(--bordure);
+  padding-block: 1.25rem;
 }
