@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Rapport — 9adech ?</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  :root { --vert: #14532d; --orange: #c2410c; --gris: #6b645c; --bord: #e6dfd3; --fond: #faf7f2; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 10.5pt; line-height: 1.5; color: #1c1917; margin: 0; }
+  h1 { font-size: 20pt; color: var(--vert); margin: 0 0 8pt; page-break-before: always; border-bottom: 2px solid var(--vert); padding-bottom: 4pt; }
+  h2 { font-size: 13pt; color: var(--vert); margin: 14pt 0 6pt; }
+  h3 { font-size: 11pt; margin: 10pt 0 4pt; }
+  p { margin: 0 0 6pt; text-align: justify; }
+  ul, ol { margin: 0 0 6pt; padding-left: 18pt; }
+  li { margin-bottom: 2pt; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9.5pt; page-break-inside: avoid; }
+  th, td { border: 1px solid var(--bord); padding: 4pt 6pt; text-align: left; vertical-align: top; }
+  th { background: var(--fond); color: var(--vert); }
+  code { font-family: Consolas, monospace; font-size: 9pt; background: #f3efe7; padding: 0 3pt; border-radius: 3px; }
+  pre { font-family: Consolas, monospace; font-size: 8.5pt; background: #1c1917; color: #f5f1ea; padding: 8pt 10pt; border-radius: 6px; white-space: pre-wrap; page-break-inside: avoid; margin: 4pt 0 10pt; }
+  figure { margin: 8pt 0 12pt; text-align: center; page-break-inside: avoid; }
+  figure img { max-width: 100%; max-height: 120mm; border: 1px solid var(--bord); border-radius: 6px; }
+  figcaption { font-size: 9pt; color: var(--gris); margin-top: 3pt; }
+  .note { background: #ffedd5; border-left: 4px solid var(--orange); padding: 6pt 10pt; margin: 6pt 0 10pt; border-radius: 4px; }
+  .garde { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; padding-top: 25mm; }
+  .garde p { text-align: center; }
+  .garde .titre { font-size: 40pt; font-weight: 800; color: var(--vert); margin: 0; }
+  .garde .arabe { font-size: 26pt; color: var(--orange); font-weight: 700; }
+  .garde .sous { font-size: 14pt; color: var(--gris); margin-top: 6pt; }
+  .garde .infos { font-size: 11.5pt; line-height: 1.9; }
+  .sommaire li { margin-bottom: 4pt; }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+  .schema { font-family: Consolas, monospace; font-size: 9pt; background: var(--fond); border: 1px solid var(--bord); padding: 8pt; border-radius: 6px; white-space: pre; page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<section class="garde">
+  <div>
+    <p class="infos" style="text-align:center">Module Développement Angular — ICE4<br>Année universitaire 2026 – 2027</p>
+  </div>
+  <div>
+    <div class="arabe">قداش ؟</div>
+    <p class="titre">9adech ?</p>
+    <p class="sous" style="text-align:center">Plateforme collaborative de suivi et de comparaison<br>des prix des produits dans les marchés tunisiens</p>
+  </div>
+  <div class="infos">
+    <strong>Rapport de projet</strong><br>
+    Réalisé par : <strong>Rasslene Dilou</strong><br>
+    Dépôt : github.com/Rasslenedilou/dilou-rasslene-9adech<br>
+    Décembre 2026
+  </div>
+</section>
+
+<h1>Sommaire</h1>
+<ol class="sommaire">
+  <li>Introduction et contexte</li>
+  <li>Cahier des charges</li>
+  <li>Conception</li>
+  <li>Réalisation de l'API REST (NestJS)</li>
+  <li>Réalisation du frontend (Angular)</li>
+  <li>Conteneurisation et intégration continue</li>
+  <li>Tests</li>
+  <li>Gestion de projet</li>
+  <li>Choix techniques et difficultés rencontrées</li>
+  <li>Conclusion et perspectives</li>
+</ol>
+
+<h1>1. Introduction et contexte</h1>
+<p>En Tunisie, la hausse des prix des produits alimentaires est une préoccupation quotidienne. Pourtant, il est difficile de savoir si un prix est « normal » : il varie fortement d'un marché et d'une ville à l'autre, et aucune source simple ne permet de comparer les prix réellement observés sur le terrain. L'information circule surtout de bouche à oreille.</p>
+<p><strong>9adech ?</strong> (de « قداش », « combien ? » en tunisien) répond à cette question : <em>combien coûte vraiment un produit dans les marchés autour de moi, et le prix qu'on me propose est-il raisonnable ?</em></p>
+<p>L'application suit une logique participative, comme Waze pour la circulation : chaque citoyen peut signaler le prix qu'il observe, et tout le monde profite des statistiques calculées (prix moyen, tendance, marché le moins cher).</p>
+<h2>Objectifs pédagogiques</h2>
+<ul>
+  <li>concevoir une application web complète, de l'analyse des besoins au déploiement ;</li>
+  <li>mettre en œuvre les principes d'Angular (composants, directives, pipes, services, routage, formulaires réactifs, HttpClient, Signals, tests) ;</li>
+  <li>consommer et documenter une API REST avec OpenAPI / Swagger UI ;</li>
+  <li>conteneuriser l'application avec Docker ;</li>
+  <li>organiser le projet avec Git et GitHub (Kanban, Issues, branches, Pull Requests).</li>
+</ul>
+
+<h1>2. Cahier des charges</h1>
+<h2>2.1 Acteurs</h2>
+<table>
+  <tr><th>Acteur</th><th>Description</th></tr>
+  <tr><td><strong>Visiteur</strong></td><td>Personne non connectée : consulte les prix, les marchés et les statistiques.</td></tr>
+  <tr><td><strong>Membre</strong></td><td>Utilisateur inscrit : peut en plus signaler des prix, gérer ses relevés et signaler un relevé suspect.</td></tr>
+  <tr><td><strong>Administrateur</strong></td><td>Gère le référentiel (produits, marchés) et modère les relevés signalés.</td></tr>
+</table>
+<h2>2.2 Besoins fonctionnels principaux</h2>
+<table>
+  <tr><th>#</th><th>Besoin</th><th>Acteur</th></tr>
+  <tr><td>BF1–BF6</td><td>Consulter les produits (filtre par catégorie), le détail d'un produit (moyenne, min, max, tendance, prix par marché), les marchés par ville, le marché le moins cher</td><td>Visiteur</td></tr>
+  <tr><td>BF7–BF10</td><td>S'inscrire, se connecter, signaler un prix, modifier ou supprimer ses relevés, signaler un relevé suspect</td><td>Membre</td></tr>
+  <tr><td>BF11–BF13</td><td>CRUD des produits et des marchés, modération des relevés signalés</td><td>Administrateur</td></tr>
+</table>
+<h2>2.3 Règles métier</h2>
+<ul>
+  <li><strong>RM1</strong> : les prix sont stockés en <strong>millimes</strong> (entiers), par exemple 2,800 DT = 2800, pour éviter les erreurs d'arrondi des nombres décimaux.</li>
+  <li><strong>RM2</strong> : un prix est strictement positif.</li>
+  <li><strong>RM3</strong> : un prix est refusé s'il est plus de 3 fois supérieur (ou inférieur) à la moyenne des 30 derniers jours du produit.</li>
+  <li><strong>RM4</strong> : la date d'un relevé ne peut pas être dans le futur.</li>
+  <li><strong>RM5</strong> : seul l'auteur d'un relevé, ou un administrateur, peut le modifier ou le supprimer.</li>
+  <li><strong>RM6</strong> : seul un administrateur gère les produits et les marchés.</li>
+</ul>
+<h2>2.4 Besoins non fonctionnels</h2>
+<p>Interface responsive (utilisable sur téléphone, au marché), mots de passe hachés et authentification par jeton JWT, aucun secret dans le dépôt, API entièrement documentée, lancement en une commande avec Docker, tests unitaires.</p>
+<p>Le cahier des charges complet se trouve dans <code>docs/cahier-des-charges.md</code>.</p>
+
+<h1>3. Conception</h1>
+<h2>3.1 Architecture</h2>
+<div class="schema">  Navigateur ──:4200──►  frontend (Angular + Nginx) ──/api/*──►  api (NestJS) ──TypeORM──►  db (PostgreSQL)
+       └──────────────────────────────:3000/swagger──────────────────────┘
+                              [ docker compose : 3 conteneurs ]</div>
+<p>Le frontend est une application Angular compilée en fichiers statiques et servie par Nginx. Nginx transmet aussi les appels <code>/api</code> au conteneur de l'API, ce qui évite tout problème de CORS en production. L'API NestJS applique les règles métier et accède à PostgreSQL via l'ORM TypeORM.</p>
+
+<h2>3.2 Modèle de données</h2>
+<table>
+  <tr><th>Entité</th><th>Attributs</th><th>Relations</th></tr>
+  <tr><td><strong>Produit</strong></td><td>id, nom (unique), catégorie (LEGUME, FRUIT, VIANDE, POISSON, LAITIER, EPICERIE), unité (KG, PIECE, LITRE, BOTTE), créé le</td><td>1 produit → n relevés</td></tr>
+  <tr><td><strong>Marché</strong></td><td>id, nom, ville, gouvernorat, créé le</td><td>1 marché → n relevés</td></tr>
+  <tr><td><strong>RelevePrix</strong></td><td>id, prixMillimes (&gt; 0), dateReleve (pas dans le futur), signalé, créé le</td><td>n → 1 produit, 1 marché, 1 auteur</td></tr>
+  <tr><td><strong>Utilisateur</strong></td><td>id, e-mail (unique, masqué), nom affiché, hash du mot de passe (masqué), rôle (MEMBRE, ADMIN)</td><td>1 utilisateur → n relevés</td></tr>
+</table>
+<p><code>RelevePrix</code> est l'entité centrale : elle relie un produit, un marché et un auteur à un prix observé à une date donnée. La suppression d'un produit ou d'un marché supprime ses relevés (<code>ON DELETE CASCADE</code>).</p>
+
+<h2>3.3 Endpoints</h2>
+<table>
+  <tr><th>Ressource</th><th>Endpoints</th><th>Accès</th></tr>
+  <tr><td>Produits</td><td>GET /api/produits, GET /:id, POST, PATCH /:id, DELETE /:id</td><td>lecture publique, écriture admin</td></tr>
+  <tr><td>Marchés</td><td>GET /api/marches, GET /villes, GET /:id, POST, PATCH /:id, DELETE /:id</td><td>lecture publique, écriture admin</td></tr>
+  <tr><td>Relevés</td><td>GET /api/releves (filtres), GET /:id, POST, PATCH /:id, DELETE /:id, POST et DELETE /:id/signalement</td><td>public, membre (auteur), admin</td></tr>
+  <tr><td>Statistiques</td><td>GET /api/statistiques/apercu, GET /api/statistiques/produits/:id</td><td>public</td></tr>
+  <tr><td>Authentification</td><td>POST /api/auth/inscription, POST /api/auth/connexion, GET /api/auth/moi</td><td>public, membre</td></tr>
+</table>
+<p>Au total, 24 endpoints. Le détail (diagrammes de cas d'utilisation, codes de réponse, routes Angular) se trouve dans <code>docs/conception.md</code>, et les wireframes dans <code>docs/maquettes.md</code>.</p>
+
+<h1>4. Réalisation de l'API REST (NestJS)</h1>
+<h2>4.1 Organisation en modules</h2>
+<p>NestJS impose une architecture proche d'Angular : chaque domaine est un <strong>module</strong> qui regroupe une entité, des DTO, un service (logique métier) et un contrôleur (routes HTTP). Le contrôleur ne contient aucune logique : il délègue tout au service.</p>
+<table>
+  <tr><th>Module</th><th>Contenu</th></tr>
+  <tr><td>produits, marches</td><td>CRUD complet, filtres, règle « nom unique » (409 Conflict)</td></tr>
+  <tr><td>releves</td><td>CRUD des relevés, règles RM3 à RM5, signalement, statistiques (fonctions pures testées à part)</td></tr>
+  <tr><td>auth</td><td>inscription, connexion, JWT, guards globaux <code>JwtAuthGuard</code> et <code>RolesGuard</code>, décorateurs <code>@Public()</code>, <code>@AdminSeulement()</code></td></tr>
+  <tr><td>seed</td><td>données de démonstration au premier démarrage : 17 produits, 8 marchés, environ 1 350 relevés</td></tr>
+</table>
+<h2>4.2 Validation et documentation</h2>
+<p>Les corps de requête sont décrits par des <strong>DTO</strong> annotés avec <code>class-validator</code> (<code>@IsInt</code>, <code>@Min</code>, <code>@IsEnum</code>…). Un <code>ValidationPipe</code> global rejette automatiquement les données invalides (400) et les propriétés inconnues. Les mêmes classes sont annotées avec <code>@ApiProperty</code>, donc Swagger affiche des schémas exacts. Chaque endpoint documente son résumé, sa description, ses paramètres, son corps et tous ses codes de réponse.</p>
+<pre>@ConnecteSeulement()
+@Post()
+@ApiOperation({ summary: 'Signaler un prix', description: "... refusé si la date est future ou si le prix s'écarte de plus de ×3 de la moyenne" })
+@ApiCreatedResponse({ description: 'Relevé créé', type: RelevePrix })
+@ApiBadRequestResponse({ description: 'Données invalides, date future ou prix non plausible' })
+create(@Body() dto: CreateReleveDto, @UtilisateurCourant() utilisateur: JwtPayload) {
+  return this.relevesService.create(dto, utilisateur);
+}</pre>
+<figure><img src="../docs/captures/swagger.png" style="max-height:95mm"><figcaption>Figure 1 — Swagger UI : 24 endpoints documentés, cadenas sur les routes protégées</figcaption></figure>
+<h2>4.3 Sécurité</h2>
+<ul>
+  <li>mots de passe hachés avec <strong>bcrypt</strong> ; le hash et l'e-mail ne sont jamais renvoyés par les routes publiques (<code>select: false</code>) ;</li>
+  <li>jeton <strong>JWT</strong> valable 7 jours ; guards <strong>globaux</strong> : toute route est protégée par défaut, sauf celles marquées <code>@Public()</code>, ce qui évite d'oublier de protéger une route ;</li>
+  <li>connexion : même message d'erreur pour un e-mail inconnu et un mauvais mot de passe, pour ne pas révéler les comptes existants ;</li>
+  <li>secrets (mot de passe de la base, clé JWT, compte admin) fournis par variables d'environnement, avec un modèle dans <code>.env.example</code>.</li>
+</ul>
+
+<h1>5. Réalisation du frontend (Angular)</h1>
+<h2>5.1 Organisation</h2>
+<div class="schema">src/app/
+├── core/       services (HttpClient), store (Signals), guards, interceptors
+├── shared/     composants réutilisables, pipes, validateurs
+├── models/     interfaces TypeScript identiques aux réponses de l'API
+└── pages/      accueil, produit, marchés, formulaire de relevé, connexion, inscription, mes relevés, admin, 404</div>
+
+<h2>5.2 Principes Angular mis en œuvre</h2>
+<table>
+  <tr><th>Principe</th><th>Mise en œuvre</th></tr>
+  <tr><td>Composants, @Input / @Output</td><td><code>PrixCardComponent</code> reçoit un aperçu (<code>@Input</code>) et émet le produit choisi (<code>@Output selectionner</code>) : c'est la page parente qui décide de naviguer. <code>RelevesTableComponent</code> est réutilisé sur 4 pages : ses <code>@Input</code> choisissent les colonnes et les boutons, ses 4 <code>@Output</code> remontent les actions.</td></tr>
+  <tr><td>Directives de contrôle</td><td>Nouvelle syntaxe <code>@if</code>, <code>@for</code> (avec <code>track</code> et <code>@empty</code>), <code>@switch</code> pour les onglets de l'administration.</td></tr>
+  <tr><td>Pipes personnalisés</td><td><code>dinar</code> : 2800 → « 2,800 DT/kg » (3 décimales, propre au dinar) ; <code>tendance</code> : 4.2 → « ↑ +4,2 % » ; <code>categorie</code>, <code>unite</code>.</td></tr>
+  <tr><td>Services et DI</td><td>Un service par ressource (<code>ProduitService</code>, <code>MarcheService</code>, <code>ReleveService</code>, <code>StatistiquesService</code>), <code>AuthService</code>, <code>NotificationService</code>, injectés avec <code>inject()</code>.</td></tr>
+  <tr><td>Routage</td><td>11 routes chargées à la demande (<code>loadComponent</code>), paramètres <code>:id</code> et paramètres de requête <code>?ville=</code>, <code>?produitId=</code>, <code>?retour=</code> injectés dans les <code>@Input</code> grâce à <code>withComponentInputBinding()</code>, page 404.</td></tr>
+  <tr><td>Formulaires réactifs</td><td>Relevé de prix, connexion, inscription, administration. Validateurs personnalisés : <code>prixPlausibleValidator</code>, <code>dateNonFutureValidator</code>, <code>motsDePasseIdentiquesValidator</code> (validateur de groupe).</td></tr>
+  <tr><td>HttpClient (CRUD)</td><td>GET, POST, PATCH, DELETE sur les produits, les marchés et les relevés.</td></tr>
+  <tr><td>Signals</td><td><code>PrixStore</code> : état en <code>signal()</code> (aperçu, filtres) et valeurs dérivées en <code>computed()</code> (liste filtrée, plus fortes hausses et baisses, marchés par ville) ; <code>rxResource</code> pour recharger automatiquement les données quand un paramètre change.</td></tr>
+  <tr><td>Guards (bonus)</td><td><code>authGuard</code> (redirige vers la connexion puis revient à la page demandée), <code>adminGuard</code>, <code>inviteGuard</code>.</td></tr>
+  <tr><td>Interceptors (bonus)</td><td><code>authInterceptor</code> ajoute le jeton ; <code>erreurInterceptor</code> affiche le message de l'API et déconnecte l'utilisateur sur une erreur 401.</td></tr>
+</table>
+
+<h2>5.3 Le validateur personnalisé « prix plausible »</h2>
+<p>C'est le point le plus intéressant du formulaire. Quand l'utilisateur choisit un produit, le formulaire récupère son prix moyen récent et le place dans un <em>signal</em>. Le validateur lit ce signal à chaque validation : le prix saisi est donc revalidé dès que le produit change. Le message indique la fourchette acceptable. La même règle est appliquée côté API : le frontend améliore l'expérience, mais c'est l'API qui fait autorité.</p>
+<pre>export function prixPlausibleValidator(moyenneMillimes: () =&gt; number | null, facteur = 3): ValidatorFn {
+  return (control) =&gt; {
+    const moyenne = moyenneMillimes();
+    if (!control.value || !moyenne) return null;
+    const millimes = Math.round(Number(control.value) * 1000);
+    const min = Math.round(moyenne / facteur), max = Math.round(moyenne * facteur);
+    return millimes &lt; min || millimes &gt; max
+      ? { prixPlausible: { min: min / 1000, max: max / 1000, moyenne: moyenne / 1000 } } : null;
+  };
+}</pre>
+
+<h2>5.4 Écrans</h2>
+<figure><img src="../docs/captures/accueil.png" style="max-height:110mm"><figcaption>Figure 2 — Accueil : filtres, plus fortes variations, cartes de prix (PrixCardComponent)</figcaption></figure>
+<figure><img src="../docs/captures/produit.png" style="max-height:120mm"><figcaption>Figure 3 — Détail d'un produit : statistiques, marché le moins cher, courbe, prix par marché</figcaption></figure>
+<div class="deux">
+  <figure><img src="../docs/captures/mobile.png" style="max-height:105mm"><figcaption>Figure 4 — Version mobile</figcaption></figure>
+  <figure><img src="../docs/captures/marches.png" style="max-height:105mm"><figcaption>Figure 5 — Marchés regroupés par ville</figcaption></figure>
+</div>
+
+<h1>6. Conteneurisation et intégration continue</h1>
+<h2>6.1 Docker</h2>
+<table>
+  <tr><th>Fichier</th><th>Rôle</th></tr>
+  <tr><td><code>frontend/Dockerfile</code></td><td>Build <strong>multi-étapes</strong> : étape 1 <code>node:24-alpine</code> (installation et compilation Angular), étape 2 <code>nginx:1.27-alpine</code> (seuls les fichiers compilés sont copiés). L'image finale est légère et ne contient aucun outil de compilation.</td></tr>
+  <tr><td><code>frontend/nginx.conf</code></td><td>Sert l'application, renvoie <code>index.html</code> pour toutes les routes Angular, transmet <code>/api</code> et <code>/swagger</code> à l'API.</td></tr>
+  <tr><td><code>backend/Dockerfile</code></td><td>Multi-étapes : compilation TypeScript, puis image d'exécution avec les seules dépendances de production.</td></tr>
+  <tr><td><code>docker-compose.yml</code></td><td>3 services (db, api, frontend). L'API attend que PostgreSQL soit prêt (<code>healthcheck</code>). Données persistées dans un volume. Valeurs par défaut pour démarrer même sans fichier <code>.env</code>.</td></tr>
+  <tr><td><code>.dockerignore</code>, <code>.env.example</code></td><td>Exclusion de <code>node_modules</code> et des secrets ; modèle des variables d'environnement.</td></tr>
+</table>
+<p>Le projet entier se lance avec <code>docker compose up --build</code>. L'application est disponible sur http://localhost:4200 et Swagger UI sur http://localhost:3000/swagger.</p>
+<h2>6.2 Intégration continue (GitHub Actions)</h2>
+<p>À chaque push et à chaque Pull Request, un workflow exécute trois jobs : build et tests de l'API, build et tests du frontend, puis <strong><code>docker compose up --build</code> sans fichier .env</strong>, suivi de requêtes vers l'application, l'API, Swagger et les données de démonstration. Le démarrage avec Docker est ainsi vérifié automatiquement sur une machine propre, dans les mêmes conditions que sur la machine du correcteur.</p>
+
+<h1>7. Tests</h1>
+<table>
+  <tr><th>Partie</th><th>Ce qui est testé</th><th>Nombre</th></tr>
+  <tr><td>API</td><td>Services Produits, Marchés, Relevés (règles métier, droits), Authentification (hachage, 409, 401), calculs statistiques (moyenne, tendance, plausibilité, marché le moins cher)</td><td>28</td></tr>
+  <tr><td>Frontend</td><td>Services HTTP avec <code>HttpTestingController</code> (URL, méthode, corps), composants <code>PrixCardComponent</code> et <code>RelevesTableComponent</code> (rendu des <code>@Input</code>, émission des <code>@Output</code>), pipes, validateurs, guards, interceptors</td><td>33</td></tr>
+</table>
+<p>Les dépôts de données (repositories) et l'API sont simulés dans les tests unitaires. L'application a aussi été testée de bout en bout sur une vraie base PostgreSQL : un scénario de 33 appels HTTP vérifie tous les codes de réponse (200, 201, 204, 400, 401, 403, 404, 409), et les parcours ont été vérifiés dans le navigateur (connexion, signalement d'un prix, prix refusé par le validateur, administration).</p>
+<pre>it('émet le produit via @Output selectionner au clic', () =&gt; {
+  const emis: Produit[] = [];
+  fixture.componentInstance.selectionner.subscribe((p) =&gt; emis.push(p));
+  fixture.nativeElement.querySelector('button').click();
+  expect(emis).toEqual([tomate]);
+});</pre>
+
+<h1>8. Gestion de projet</h1>
+<ul>
+  <li><strong>Kanban GitHub Projects</strong> « Suivi du projet - 9adech », avec les colonnes Backlog, À faire, En cours, En revue et Terminé, et un champ « Date limite ».</li>
+  <li><strong>18 Issues</strong> (cahier des charges, maquettes, conception, une par fonctionnalité de l'API et du frontend, tests, conteneurisation, documentation, rapport, soutenance), chacune avec un responsable, une description, des critères d'acceptation et une date limite.</li>
+  <li><strong>Une branche par fonctionnalité</strong> (<code>feature/api-produits</code>, <code>feature/api-auth</code>, <code>feature/front-pages</code>…), intégrée par <strong>Pull Request</strong> qui ferme automatiquement l'Issue correspondante (<code>Closes #n</code>).</li>
+  <li>Commits courts au format <em>Conventional Commits</em> (<code>feat(api): …</code>, <code>docs: …</code>, <code>test: …</code>).</li>
+</ul>
+
+<h1>9. Choix techniques et difficultés</h1>
+<h2>9.1 Choix justifiés</h2>
+<table>
+  <tr><th>Choix</th><th>Justification</th></tr>
+  <tr><td>NestJS pour l'API</td><td>Même langage (TypeScript) et même architecture (modules, injection de dépendances, décorateurs) qu'Angular ; génération de la documentation Swagger à partir du code.</td></tr>
+  <tr><td>PostgreSQL</td><td>Base relationnelle robuste, adaptée aux relations produit / marché / relevé et aux requêtes de statistiques.</td></tr>
+  <tr><td>Prix en millimes (entiers)</td><td>Le dinar a 3 décimales ; les nombres décimaux en virgule flottante provoquent des erreurs d'arrondi. L'affichage est fait par le pipe <code>dinar</code>.</td></tr>
+  <tr><td>Signals plutôt que BehaviorSubject</td><td>Approche moderne d'Angular : lecture synchrone, valeurs dérivées avec <code>computed()</code>, compatibles avec le mode sans Zone.js d'Angular 22.</td></tr>
+  <tr><td>Guards globaux côté API</td><td>Une route est protégée par défaut : oublier un décorateur rend une route inaccessible, pas publique (« secure by default »).</td></tr>
+  <tr><td>Règle de plausibilité des deux côtés</td><td>Côté Angular pour un retour immédiat à l'utilisateur ; côté API car le client ne doit jamais être la seule protection.</td></tr>
+  <tr><td>Nginx en proxy de /api</td><td>Le frontend appelle <code>/api</code> en relatif : pas d'URL codée en dur et pas de CORS en production.</td></tr>
+</table>
+<h2>9.2 Difficultés rencontrées</h2>
+<ul>
+  <li><strong>Docker indisponible sur le poste de développement</strong> : la validation du lancement Docker a été automatisée dans GitHub Actions, et l'application a été testée en local sur un PostgreSQL embarqué.</li>
+  <li><strong>Chemins trop longs sous Windows</strong> (limite de 260 caractères) : le compilateur Sass ne pouvait pas se lancer, d'où le passage des styles de SCSS à CSS (variables CSS, <code>color-mix</code>) et l'activation de <code>core.longpaths</code> dans Git.</li>
+  <li><strong>Fuite de données personnelles</strong> détectée pendant les tests de bout en bout : l'e-mail des auteurs apparaissait dans les relevés publics. Elle a été corrigée en excluant cette colonne par défaut (<code>select: false</code>).</li>
+  <li><strong>Mode sans Zone.js d'Angular 22</strong> : l'affichage ne se met à jour automatiquement que si l'état est stocké dans des Signals, ce qui a guidé toute l'architecture du frontend.</li>
+</ul>
+
+<h1>10. Conclusion et perspectives</h1>
+<p>9adech ? répond à un besoin concret, comprendre et comparer les prix du marché, avec une application complète : une API REST de 24 endpoints documentés dans Swagger, un frontend Angular qui couvre tous les principes demandés ainsi que les bonus (guards et interceptors), 61 tests unitaires, un lancement en une commande avec Docker vérifié automatiquement, et un suivi de projet sur GitHub (Kanban, Issues, Pull Requests).</p>
+<h2>Perspectives</h2>
+<ul>
+  <li>géolocalisation pour proposer automatiquement les marchés les plus proches ;</li>
+  <li>alertes de prix (« prévenez-moi quand les tomates passent sous 2 DT ») ;</li>
+  <li>photo du prix affiché comme preuve, et système de réputation des contributeurs ;</li>
+  <li>application mobile (PWA hors ligne) pour signaler un prix directement depuis le marché ;</li>
+  <li>migrations TypeORM et déploiement en ligne.</li>
+</ul>
+<p class="note">Sources : documentation officielle d'Angular, de NestJS et de TypeORM ; squelettes générés avec Angular CLI et Nest CLI. Assistance IA (Claude, Anthropic) utilisée pour accélérer l'écriture du code et de la documentation ; l'ensemble a été relu, testé et compris par l'auteur.</p>
+
+</body>
+</html>
