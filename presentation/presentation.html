@@ -2,200 +2,652 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Soutenance — 9adech ?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9adech ? — Présentation</title>
+<link rel="icon" type="image/svg+xml" href="../frontend/public/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&display=swap">
 <style>
-  @page { size: 297mm 167mm; margin: 0; }
-  :root { --vert: #14532d; --vert-clair: #dcfce7; --orange: #c2410c; --orange-clair: #ffedd5; --fond: #faf7f2; --gris: #6b645c; --bord: #e6dfd3; }
+  /* ===== Palette du logo (identique à l'application) ===== */
+  :root {
+    --fond: #151311;
+    --surface: rgb(36 31 28 / 72%);
+    --surface-pleine: #211c19;
+    --bordure: rgb(255 236 214 / 10%);
+    --bordure-forte: rgb(255 236 214 / 20%);
+    --texte: #fbf3e8;
+    --doux: #b9ab9c;
+    --tomate: #ff7a62;
+    --orange: #f7a24c;
+    --feuille: #6fd394;
+    --rouge: #ff8a7d;
+    --degrade: linear-gradient(135deg, #ef5b47, #f39a3b);
+    --lisse: cubic-bezier(0.22, 1, 0.36, 1);
+    color-scheme: dark;
+  }
+
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; color: #1c1917; }
-  .slide { width: 297mm; height: 167mm; padding: 14mm 18mm; page-break-after: always; position: relative; overflow: hidden; background: var(--fond); display: flex; flex-direction: column; }
-  .slide::after { content: attr(data-n); position: absolute; right: 12mm; bottom: 7mm; font-size: 10pt; color: var(--gris); }
-  h1 { font-size: 26pt; color: var(--vert); margin: 0 0 8mm; }
-  h1 small { display: block; font-size: 12pt; color: var(--orange); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 2mm; }
-  p, li { font-size: 14pt; line-height: 1.45; }
-  ul { margin: 0; padding-left: 7mm; }
-  li { margin-bottom: 2.5mm; }
-  strong { color: var(--vert); }
-  code { font-family: Consolas, monospace; font-size: 12pt; background: #efe9de; padding: 0 4px; border-radius: 4px; }
-  .grille { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; flex: 1; align-items: start; }
-  .cartes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }
-  .carte { background: #fff; border: 1px solid var(--bord); border-radius: 10px; padding: 5mm 6mm; }
-  .carte h3 { margin: 0 0 2mm; font-size: 14pt; color: var(--vert); }
-  .carte p { font-size: 12pt; margin: 0; }
-  img { max-width: 100%; border-radius: 8px; border: 1px solid var(--bord); }
-  .titre { background: linear-gradient(150deg, var(--vert-clair), var(--fond) 60%), var(--fond); justify-content: center; }
-  .titre .ar { font-size: 34pt; color: var(--orange); font-weight: 800; margin: 0; }
-  .titre .nom { font-size: 64pt; font-weight: 900; color: var(--vert); margin: 0; line-height: 1; }
-  .titre .sous { font-size: 17pt; color: var(--gris); margin: 4mm 0 12mm; }
-  .grand { font-size: 22pt; line-height: 1.4; }
-  .chiffres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm; margin-top: 4mm; }
-  .chiffre { background: #fff; border: 1px solid var(--bord); border-radius: 10px; padding: 5mm; text-align: center; }
-  .chiffre b { display: block; font-size: 30pt; color: var(--vert); }
-  .chiffre span { font-size: 11pt; color: var(--gris); }
-  table { border-collapse: collapse; width: 100%; font-size: 11.5pt; }
-  td, th { border-bottom: 1px solid var(--bord); padding: 2mm 3mm; text-align: left; vertical-align: top; }
-  th { color: var(--vert); }
-  .flux { display: flex; align-items: center; gap: 4mm; font-size: 13pt; margin: 6mm 0; }
-  .boite { background: #fff; border: 2px solid var(--vert); border-radius: 10px; padding: 4mm 6mm; text-align: center; font-weight: 700; }
-  .boite span { display: block; font-weight: 400; font-size: 10.5pt; color: var(--gris); }
-  .fleche { color: var(--orange); font-weight: 800; font-size: 18pt; }
-  .encadre { background: var(--orange-clair); border-left: 5px solid var(--orange); padding: 4mm 6mm; border-radius: 6px; font-size: 13pt; }
+  html, body { margin: 0; height: 100%; }
+  html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+  body {
+    overflow-x: hidden;
+    background: var(--fond);
+    color: var(--texte);
+    font-family: 'Readex Pro', system-ui, 'Segoe UI', sans-serif;
+    font-weight: 350;
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ----- Fond animé : bulles floues ----- */
+  .fond { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .fond span { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.5; }
+  .fond .a { width: 50vmax; height: 50vmax; top: -18vmax; left: -12vmax; background: #8f3427; animation: d1 36s ease-in-out infinite alternate; }
+  .fond .b { width: 42vmax; height: 42vmax; top: -10vmax; right: -16vmax; background: #8a5418; animation: d2 44s ease-in-out infinite alternate; }
+  .fond .c { width: 40vmax; height: 40vmax; bottom: -18vmax; left: 20vmax; background: #1f5a36; animation: d3 50s ease-in-out infinite alternate; }
+  .fond .d { width: 30vmax; height: 30vmax; bottom: -10vmax; right: -6vmax; background: #5b2a55; animation: d1 56s ease-in-out infinite alternate-reverse; }
+  @keyframes d1 { to { transform: translate(16vw, 14vh) scale(1.15); } }
+  @keyframes d2 { to { transform: translate(-14vw, 18vh) scale(0.9); } }
+  @keyframes d3 { to { transform: translate(12vw, -16vh) scale(1.1); } }
+
+  /* ----- Une diapositive = un écran, contenu en 16:9 ----- */
+  .diapo {
+    height: 100vh;
+    display: grid;
+    place-items: center;
+    scroll-snap-align: start;
+    position: relative;
+  }
+  .cadre {
+    width: min(100vw, 177.78vh);
+    height: min(56.25vw, 100vh);
+    font-size: calc(min(100vw, 177.78vh) / 80);
+    padding: 3.4em 4.2em 3em;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4em;
+    position: relative;
+  }
+  .numero {
+    position: absolute;
+    right: 4.2em;
+    bottom: 1.6em;
+    font-size: 0.8em;
+    color: var(--doux);
+    letter-spacing: 0.08em;
+  }
+  .marque {
+    position: absolute;
+    left: 4.2em;
+    bottom: 1.4em;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    font-size: 0.8em;
+    color: var(--doux);
+  }
+  .marque img { width: 1.6em; height: 1.6em; }
+
+  /* ----- Typographie ----- */
+  h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+  h2 { font-size: 2.6em; }
+  h3 { font-size: 1.15em; font-weight: 500; }
+  p { margin: 0; line-height: 1.55; }
+  .doux { color: var(--doux); }
+  .degrade { background: var(--degrade); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .etiquette {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.3em 0.9em;
+    border-radius: 999px;
+    border: 1px solid var(--bordure-forte);
+    background: var(--surface);
+    font-size: 0.85em;
+    color: var(--doux);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .etiquette::before { content: ''; width: 0.5em; height: 0.5em; border-radius: 50%; background: var(--degrade); }
+  code {
+    font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+    font-size: 0.88em;
+    padding: 0.1em 0.4em;
+    border-radius: 0.4em;
+    background: rgb(255 236 214 / 8%);
+    color: var(--orange);
+  }
+  .arabe { direction: rtl; unicode-bidi: isolate; }
+
+  /* ----- Blocs ----- */
+  .carte {
+    background: var(--surface);
+    border: 1px solid var(--bordure);
+    border-radius: 1.2em;
+    padding: 1.2em 1.3em;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .grille { display: grid; gap: 1em; }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .icone { font-size: 1.8em; line-height: 1; margin-bottom: 0.45em; display: block; }
+  .carte h3 { margin-bottom: 0.35em; }
+  .carte p { font-size: 0.92em; color: var(--doux); }
+  .remplir { flex: 1; min-height: 0; }
+
+  /* ----- Tableaux ----- */
+  table { width: 100%; border-collapse: collapse; font-size: 0.95em; }
+  th, td { text-align: left; padding: 0.55em 0.7em; border-bottom: 1px solid var(--bordure); vertical-align: top; }
+  th { font-size: 0.78em; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--doux); }
+  tr:last-child td { border-bottom: 0; }
+  td.c { text-align: center; }
+  .oui { color: var(--feuille); font-weight: 600; }
+  .non { color: var(--rouge); opacity: 0.8; }
+
+  /* ----- Captures ----- */
+  .capture {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 1em;
+    border: 1px solid var(--bordure-forte);
+    box-shadow: 0 2em 3em -1.5em rgb(0 0 0 / 70%);
+    display: block;
+  }
+  figure { margin: 0; display: flex; flex-direction: column; gap: 0.6em; min-height: 0; }
+  figure > div { flex: 1; min-height: 0; }
+  figcaption { font-size: 0.85em; color: var(--doux); text-align: center; }
+
+  /* ----- Diapo de titre ----- */
+  .titre { justify-content: center; align-items: center; text-align: center; gap: 1.2em; }
+  .titre .logo { width: 11em; height: 11em; filter: drop-shadow(0 2em 2.4em rgb(239 91 71 / 35%)); animation: flotte 6s ease-in-out infinite; }
+  .titre h1 { font-size: 5.6em; letter-spacing: -0.04em; }
+  .titre h1 .o { color: var(--orange); }
+  .titre .ar { font-size: 2.2em; color: var(--orange); font-weight: 500; margin-top: -0.3em; }
+  .titre .sous { font-size: 1.4em; color: var(--doux); max-width: 34em; }
+  .auteur { display: flex; gap: 0.8em; flex-wrap: wrap; justify-content: center; margin-top: 0.6em; }
+  .auteur span { padding: 0.45em 1em; border-radius: 999px; border: 1px solid var(--bordure-forte); background: var(--surface); font-size: 0.95em; }
+  @keyframes flotte { 50% { transform: translateY(-0.8em); } }
+
+  /* ----- Grands chiffres ----- */
+  .chiffre strong { display: block; font-size: 2.6em; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+
+  /* ----- Architecture globale ----- */
+  .flux { display: flex; align-items: stretch; gap: 0.6em; }
+  .flux .carte { flex: 1; display: flex; flex-direction: column; gap: 0.35em; }
+  .flux .fleche { align-self: center; display: flex; flex-direction: column; align-items: center; color: var(--orange); font-size: 0.8em; gap: 0.2em; min-width: 5.5em; text-align: center; }
+  .flux .fleche b { font-size: 2em; font-weight: 400; line-height: 1; }
+  .puce-tech { display: inline-block; padding: 0.15em 0.6em; border-radius: 999px; font-size: 0.78em; background: rgb(255 236 214 / 8%); color: var(--orange); margin: 0.15em 0.2em 0 0; }
+  .docker { border: 1.5px dashed var(--bordure-forte); border-radius: 1.4em; padding: 2.2em 1.2em 1.2em; position: relative; }
+  .docker > .legende { position: absolute; top: 0.7em; left: 1.2em; font-size: 0.85em; color: var(--doux); }
+
+  /* ----- Arbre des composants ----- */
+  .arbre { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.2em; align-items: start; font-size: 0.92em; }
+  .ligne-noeuds { flex-wrap: nowrap; }
+  .noeud {
+    display: inline-flex;
+    flex-direction: column;
+    padding: 0.4em 0.85em;
+    border-radius: 0.7em;
+    border: 1px solid var(--bordure-forte);
+    background: var(--surface-pleine);
+    line-height: 1.25;
+  }
+  .noeud b { font-weight: 500; font-size: 0.95em; }
+  .noeud small { font-size: 0.72em; color: var(--doux); font-family: ui-monospace, Consolas, monospace; }
+  .noeud.racine { border-color: var(--orange); }
+  .noeud.page { border-color: rgb(255 122 98 / 55%); background: rgb(255 122 98 / 10%); }
+  .noeud.enfant { border-color: rgb(111 211 148 / 55%); background: rgb(111 211 148 / 10%); }
+  .noeud.zone { border-style: dashed; background: transparent; }
+  ul.tree, ul.tree ul { list-style: none; margin: 0; padding: 0; }
+  ul.tree ul { padding-left: 1.6em; }
+  ul.tree li { position: relative; padding: 0.22em 0 0.22em 1.2em; }
+  ul.tree li::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1px solid var(--bordure-forte); }
+  ul.tree li:last-child::before { bottom: auto; height: 1.15em; }
+  ul.tree li::after { content: ''; position: absolute; left: 0; top: 1.15em; width: 1em; border-top: 1px solid var(--bordure-forte); }
+  ul.tree > li { padding-left: 0; }
+  ul.tree > li::before, ul.tree > li::after { display: none; }
+  .ligne-noeuds { display: flex; gap: 0.5em; align-items: center; flex-wrap: wrap; }
+  .fl { color: var(--doux); font-size: 0.9em; }
+  .legende-arbre { display: flex; gap: 1.2em; font-size: 0.82em; color: var(--doux); flex-wrap: wrap; }
+  .legende-arbre i { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 0.2em; margin-right: 0.4em; vertical-align: -0.05em; }
+
+  /* ----- Code ----- */
+  pre {
+    margin: 0;
+    padding: 1em 1.2em;
+    border-radius: 1em;
+    background: rgb(10 9 8 / 70%);
+    border: 1px solid var(--bordure);
+    font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+    font-size: 0.9em;
+    line-height: 1.6;
+    color: #f1e6d8;
+    white-space: pre-wrap;
+  }
+  pre .k { color: var(--tomate); }
+  pre .s { color: var(--feuille); }
+  pre .c { color: #8a7d70; }
+
+  /* ----- Apparition douce quand la diapo arrive à l'écran ----- */
+  .anim > * { opacity: 0; transform: translateY(1.2em); transition: opacity 0.8s var(--lisse), transform 0.8s var(--lisse); }
+  .visible .anim > * { opacity: 1; transform: none; }
+  .visible .anim > *:nth-child(2) { transition-delay: 0.08s; }
+  .visible .anim > *:nth-child(3) { transition-delay: 0.16s; }
+  .visible .anim > *:nth-child(4) { transition-delay: 0.24s; }
+  .visible .anim > *:nth-child(5) { transition-delay: 0.32s; }
+  .visible .anim > *:nth-child(n + 6) { transition-delay: 0.4s; }
+
+  /* ----- Barre de progression et aide ----- */
+  .progression { position: fixed; top: 0; left: 0; height: 3px; background: var(--degrade); width: 0; z-index: 10; transition: width 0.5s var(--lisse); }
+  .aide { position: fixed; right: 1.2em; top: 1em; font: 400 12px 'Readex Pro', sans-serif; color: var(--doux); opacity: 0.7; z-index: 10; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .anim > * { opacity: 1; transform: none; }
+  }
+
+  /* ----- Impression / PDF : une diapo par page ----- */
+  @page { size: 297mm 167.06mm; margin: 0; }
+  @media print {
+    html { scroll-snap-type: none; }
+    .diapo { height: 167.06mm; page-break-after: always; break-after: page; overflow: hidden; }
+    .cadre { width: 297mm; height: 167.06mm; font-size: 3.71mm; }
+    .fond { position: absolute; height: 100%; }
+    .fond span { animation: none; }
+    .anim > * { opacity: 1; transform: none; transition: none; }
+    .progression, .aide { display: none; }
+    .titre .logo { animation: none; }
+  }
 </style>
 </head>
 <body>
+<div class="fond" aria-hidden="true"><span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span></div>
+<div class="progression" aria-hidden="true"></div>
+<div class="aide">← → ou molette pour naviguer</div>
 
-<section class="slide titre" data-n="">
-  <p class="ar">قداش ؟</p>
-  <p class="nom">9adech ?</p>
-  <p class="sous">Les prix des marchés tunisiens, partagés par les citoyens</p>
-  <p style="font-size:13pt">Rasslene Dilou — Projet Angular ICE4 — Soutenance</p>
+<!-- 1. Titre -->
+<section class="diapo">
+  <div class="cadre titre anim">
+    <img class="logo" src="../frontend/public/logo.svg" alt="Logo 9adech ?">
+    <h1><span class="o">9</span>adech<span class="o"> ?</span></h1>
+    <p class="ar arabe">قداش ؟</p>
+    <p class="sous">Les prix des marchés tunisiens, relevés par les citoyens.<br>Comparer avant d'acheter, partager ce que l'on voit.</p>
+    <div class="auteur"><span>👤 Rasslene Dilou</span><span>🅰️ Projet Angular — ICE4</span><span>📅 2026</span></div>
+  </div>
 </section>
 
-<section class="slide" data-n="2">
-  <h1><small>Le problème</small>« C'est normal, 2,800 DT le kilo de tomates ? »</h1>
-  <div class="grille">
-    <ul>
-      <li>Avec l'inflation, les prix changent <strong>chaque semaine</strong></li>
-      <li>Ils varient fortement <strong>d'un marché à l'autre</strong></li>
-      <li>Aucune source simple ne permet de comparer les prix <strong>réellement observés</strong></li>
-      <li>L'information circule de bouche à oreille, sans historique</li>
-    </ul>
-    <div class="encadre">
-      <p class="grand" style="margin:0">💡 La solution : un « Waze des prix du souk ».<br>Chaque citoyen signale ce qu'il voit, tout le monde compare.</p>
+<!-- 2. Constat et objectif -->
+<section class="diapo">
+  <div class="cadre anim">
+    <span class="etiquette">Pourquoi ce projet</span>
+    <h2>Le même kilo de tomates <span class="degrade">ne coûte pas le même prix</span> partout.</h2>
+    <div class="grille g2 remplir">
+      <div class="carte">
+        <span class="icone">🤔</span>
+        <h3>Le constat</h3>
+        <p>Les prix varient d'un marché à l'autre et d'une semaine à l'autre. Aucune source simple ne permet de savoir où acheter moins cher, ni si un prix est « normal ».</p>
+      </div>
+      <div class="carte">
+        <span class="icone">🎯</span>
+        <h3>L'objectif</h3>
+        <p>Une application où chacun <b>signale</b> le prix qu'il a vu, et où tout le monde peut <b>consulter</b> les moyennes, <b>comparer</b> les marchés et repérer les <b>hausses</b> et les <b>baisses</b>.</p>
+      </div>
+      <div class="carte chiffre">
+        <strong class="degrade">24 %</strong>
+        <p>d'écart observé entre le marché le moins cher et le plus cher, pour un même produit*</p>
+      </div>
+      <div class="carte chiffre">
+        <strong class="degrade">3 gestes</strong>
+        <p>consulter un prix · comparer sur la carte · signaler un prix en 20 secondes</p>
+      </div>
     </div>
+    <p class="doux" style="font-size:.75em">* sur les données de démonstration de l'application (17 produits, 8 marchés, ≈ 1 360 relevés).</p>
+    <div class="marque"><img src="../frontend/public/logo.svg" alt="">9adech ?</div><span class="numero">02</span>
   </div>
 </section>
 
-<section class="slide" data-n="3">
-  <h1><small>Fonctionnalités</small>Trois acteurs, un seul objectif : le juste prix</h1>
-  <div class="cartes">
-    <div class="carte"><h3>👀 Visiteur</h3><p>Prix moyens de la semaine, filtres par ville et catégorie, plus fortes hausses et baisses, détail d'un produit avec courbe, prix par marché et <b>marché le moins cher</b>.</p></div>
-    <div class="carte"><h3>✍️ Membre</h3><p>Signale un prix en 10 secondes, modifie ou supprime ses relevés, signale un prix suspect.</p></div>
-    <div class="carte"><h3>🛡️ Admin</h3><p>Gère les produits et les marchés (CRUD), modère les relevés signalés.</p></div>
-  </div>
-  <p style="margin-top:8mm">Règles métier : prix stockés en <strong>millimes</strong> · prix refusé s'il dépasse <strong>×3 la moyenne</strong> · pas de date future · seul l'auteur modifie son relevé.</p>
-</section>
-
-<section class="slide" data-n="4">
-  <h1><small>Démonstration</small>L'application</h1>
-  <div class="grille" style="grid-template-columns: 1.15fr 1fr">
-    <img src="../docs/captures/accueil.png" style="max-height:112mm; object-fit:cover; object-position:top">
-    <img src="../docs/captures/produit.png" style="max-height:112mm; object-fit:cover; object-position:top">
-  </div>
-</section>
-
-<section class="slide" data-n="5">
-  <h1><small>Architecture</small>3 conteneurs, une commande</h1>
-  <div class="flux">
-    <div class="boite">Navigateur<span>:4200</span></div><span class="fleche">→</span>
-    <div class="boite">frontend<span>Angular 22 + Nginx</span></div><span class="fleche">→ /api →</span>
-    <div class="boite">api<span>NestJS 12 · Swagger</span></div><span class="fleche">→</span>
-    <div class="boite">db<span>PostgreSQL 17</span></div>
-  </div>
-  <ul>
-    <li><code>docker compose up --build</code> lance tout ; la base est remplie de <strong>données de démonstration</strong></li>
-    <li>Dockerfile frontend <strong>multi-étapes</strong> : Node (compilation) puis Nginx (service des fichiers)</li>
-    <li>Nginx transmet <code>/api</code> à l'API : pas d'URL codée en dur, pas de CORS en production</li>
-    <li><strong>CI GitHub Actions</strong> : tests, puis démarrage Docker vérifié automatiquement à chaque push</li>
-  </ul>
-</section>
-
-<section class="slide" data-n="6">
-  <h1><small>API REST</small>24 endpoints documentés dans Swagger</h1>
-  <div class="grille" style="grid-template-columns: 1fr 1.1fr">
-    <table>
-      <tr><th>Ressource</th><th>Accès</th></tr>
-      <tr><td>Produits (CRUD)</td><td>lecture publique, écriture admin</td></tr>
-      <tr><td>Marchés (CRUD)</td><td>lecture publique, écriture admin</td></tr>
-      <tr><td>Relevés (CRUD + signalement)</td><td>membre auteur, admin</td></tr>
-      <tr><td>Statistiques</td><td>public</td></tr>
-      <tr><td>Auth (JWT)</td><td>inscription, connexion, profil</td></tr>
-    </table>
-    <img src="../docs/captures/swagger.png" style="max-height:108mm; object-fit:cover; object-position:top">
+<!-- 3. Fonctionnalités -->
+<section class="diapo">
+  <div class="cadre anim">
+    <span class="etiquette">Fonctionnalités</span>
+    <h2>Ce que l'on peut faire avec <span class="degrade">9adech ?</span></h2>
+    <div class="grille g4 remplir">
+      <div class="carte"><span class="icone">💰</span><h3>Prix moyens</h3><p>Prix moyen de chaque produit sur 30 jours et tendance sur 7 jours (▲ / ▼).</p></div>
+      <div class="carte"><span class="icone">🔎</span><h3>Recherche & filtres</h3><p>Par ville, par catégorie et par nom, mis à jour instantanément.</p></div>
+      <div class="carte"><span class="icone">📈</span><h3>Fiche produit</h3><p>Courbe d'évolution, prix par marché, conseil « le marché le moins cher ».</p></div>
+      <div class="carte"><span class="icone">🗺️</span><h3>Carte interactive</h3><p>La Tunisie colorée du moins cher (vert) au plus cher (rouge), par ville et par marché.</p></div>
+      <div class="carte"><span class="icone">✍️</span><h3>Signaler un prix</h3><p>Formulaire validé : prix plausible (×3 la moyenne max), date non future.</p></div>
+      <div class="carte"><span class="icone">🗂️</span><h3>Mes relevés</h3><p>Chaque membre modifie ou supprime ses propres relevés.</p></div>
+      <div class="carte"><span class="icone">🚩</span><h3>Signalement</h3><p>La communauté signale un prix suspect ; l'admin le valide ou le supprime.</p></div>
+      <div class="carte"><span class="icone">🛡️</span><h3>Administration</h3><p>Gestion complète (CRUD) des produits, des marchés et des relevés.</p></div>
+    </div>
+    <div class="marque"><img src="../frontend/public/logo.svg" alt="">9adech ?</div><span class="numero">03</span>
   </div>
 </section>
 
-<section class="slide" data-n="7">
-  <h1><small>Angular</small>Tous les principes exigés… et les bonus</h1>
-  <table>
-    <tr><th>Principe</th><th>Dans 9adech ?</th></tr>
-    <tr><td>Composants @Input / @Output</td><td><code>PrixCardComponent</code> (apercu → selectionner), <code>RelevesTableComponent</code> réutilisé sur 4 pages</td></tr>
-    <tr><td>Directives et pipes</td><td><code>@if</code>, <code>@for</code>, <code>@switch</code> · pipes <code>dinar</code> (2800 → 2,800 DT/kg) et <code>tendance</code> (↑ +4,2 %)</td></tr>
-    <tr><td>Services et DI, HttpClient</td><td>Un service par ressource, CRUD complet (GET, POST, PATCH, DELETE)</td></tr>
-    <tr><td>Routage et paramètres</td><td><code>/produits/:id?ville=</code>, chargement à la demande, page 404</td></tr>
-    <tr><td>Formulaires réactifs</td><td>Validateurs personnalisés <code>prixPlausible</code>, <code>dateNonFuture</code>, <code>motsDePasseIdentiques</code></td></tr>
-    <tr><td>Signals</td><td><code>PrixStore</code> : <code>signal()</code> + <code>computed()</code> ; <code>rxResource</code></td></tr>
-    <tr><td><b>Bonus</b> guards et interceptors</td><td><code>authGuard</code> (avec retour à la page demandée), <code>adminGuard</code> · jeton JWT + erreurs centralisées</td></tr>
-  </table>
-</section>
-
-<section class="slide" data-n="8">
-  <h1><small>Zoom technique</small>Le validateur « prix plausible »</h1>
-  <div class="grille">
-    <ul>
-      <li>On choisit un produit → son <strong>prix moyen</strong> est chargé dans un <em>signal</em></li>
-      <li>Le validateur lit ce signal : le prix saisi est <strong>revalidé automatiquement</strong></li>
-      <li>Message clair : « devrait être entre 0,716 et 6,447 DT »</li>
-      <li>La <strong>même règle côté API</strong> : le client améliore l'expérience, le serveur fait autorité</li>
-    </ul>
-    <div class="carte" style="font-family:Consolas,monospace;font-size:10.5pt;white-space:pre;line-height:1.5">prix: [null, [
-  Validators.required,
-  Validators.min(0.001),
-  prixPlausibleValidator(
-    () =&gt; this.moyenne()   // signal
-  ),
-]]
-
-// ⚠ 15 DT le kilo de tomates ?
-// → { prixPlausible: { min: 0.716,
-//                      max: 6.447 } }</div>
+<!-- 4. Aperçu -->
+<section class="diapo">
+  <div class="cadre anim">
+    <span class="etiquette">Aperçu</span>
+    <h2>Une interface <span class="degrade">douce et moderne</span>, en clair et en sombre</h2>
+    <div class="grille g2 remplir">
+      <figure><div><img class="capture" src="../docs/captures/accueil-clair.png" alt="Accueil en thème clair"></div><figcaption>Accueil — thème clair</figcaption></figure>
+      <figure><div><img class="capture" src="../docs/captures/accueil.png" alt="Accueil en thème sombre"></div><figcaption>Accueil — thème sombre (suit le réglage du système)</figcaption></figure>
+    </div>
+    <div class="marque"><img src="../frontend/public/logo.svg" alt="">9adech ?</div><span class="numero">04</span>
   </div>
 </section>
 
-<section class="slide" data-n="9">
-  <h1><small>Qualité</small>Testé, vérifié, organisé</h1>
-  <div class="chiffres">
-    <div class="chiffre"><b>61</b><span>tests unitaires<br>(28 API, 33 Angular)</span></div>
-    <div class="chiffre"><b>24</b><span>endpoints<br>documentés</span></div>
-    <div class="chiffre"><b>18</b><span>Issues dans<br>le Kanban</span></div>
-    <div class="chiffre"><b>12</b><span>Pull Requests<br>fusionnées</span></div>
+<!-- 5. Carte et produit -->
+<section class="diapo">
+  <div class="cadre anim">
+    <span class="etiquette">Aperçu</span>
+    <h2>Comparer d'un coup d'œil</h2>
+    <div class="grille g2 remplir">
+      <figure><div><img class="capture" src="../docs/captures/carte.png" alt="Carte des prix"></div><figcaption>🗺️ La carte : villes et marchés les moins chers (Leaflet + OpenStreetMap)</figcaption></figure>
+      <figure><div><img class="capture" src="../docs/captures/produit.png" alt="Fiche produit"></div><figcaption>📈 La fiche produit : courbe, prix par marché, conseil</figcaption></figure>
+    </div>
+    <div class="marque"><img src="../frontend/public/logo.svg" alt="">9adech ?</div><span class="numero">05</span>
   </div>
-  <ul style="margin-top:8mm">
-    <li>Tests de services (<code>HttpTestingController</code>), de composants, de pipes, de validateurs, de guards et d'interceptors</li>
-    <li>Scénario de bout en bout sur un vrai PostgreSQL : 33 appels, tous les codes HTTP attendus</li>
-    <li>Une branche par fonctionnalité → Pull Request → <code>Closes #n</code> → la carte du Kanban passe à « Terminé »</li>
-  </ul>
 </section>
 
-<section class="slide" data-n="10">
-  <h1><small>Bilan</small>Difficultés et perspectives</h1>
-  <div class="grille">
-    <div>
-      <h3 style="color:var(--orange);margin-top:0">Difficultés</h3>
-      <ul>
-        <li>Pas de Docker en local → validation automatisée par la CI</li>
-        <li>Chemins Windows trop longs → passage de SCSS à CSS</li>
-        <li>Fuite de l'e-mail des auteurs détectée en test → corrigée</li>
-        <li>Angular sans Zone.js → tout l'état en Signals</li>
+<!-- 6. Architecture globale -->
+<section class="diapo">
+  <div class="cadre anim">
+    <span class="etiquette">Architecture</span>
+    <h2>Trois conteneurs, <span class="degrade">une seule commande</span></h2>
+    <div class="docker">
+      <span class="legende">🐳 docker compose up --build</span>
+      <div class="flux">
+        <div class="carte">
+          <span class="icone">🅰️</span>
+          <h3>Frontend Angular</h3>
+          <p>Ce que l'utilisateur voit : pages, composants, formulaires. Servi par <b>Nginx</b>.</p>
+          <div><span class="puce-tech">Angular 22</span><span class="puce-tech">Signals</span><span class="puce-tech">Nginx</span></div>
+          <p class="doux" style="font-size:.8em">localhost:4200</p>
+        </div>
+        <div class="fleche"><b>⇄</b>HTTP<br>JSON</div>
+        <div class="carte">
+          <span class="icone">⚙️</span>
+          <h3>API REST NestJS</h3>
+          <p>Vérifie les droits (JWT) et les données, calcule les statistiques. Documentée avec <b>Swagger</b>.</p>
+          <div><span class="puce-tech">NestJS</span><span class="puce-tech">JWT</span><span class="puce-tech">Swagger</span></div>
+          <p class="doux" style="font-size:.8em">localhost:3000/swagger</p>
+        </div>
+        <div class="fleche"><b>⇄</b>SQL<br>TypeORM</div>
+        <div class="carte">
+          <span class="icone">🗄️</span>
+          <h3>Base PostgreSQL</h3>
+          <p>Stocke produits, marchés, utilisateurs et relevés. Remplie au premier lancement avec des données de démo.</p>
+          <div><span class="puce-tech">PostgreSQL 17</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="carte" style="font-size:.95em">
+      <p>🔒 <b>Angular ne parle jamais directement à la base</b> : il passe toujours par l'API, qui joue le rôle de gardien (connexion, rôles, validation des données).</p>
+    </div>
+    <div class="marque"><img src="../frontend/public/logo.svg" alt="">9adech ?</div><span class="numero">06</span>
+  </div>
+</section>
+
+<!-- 7. Architecture des composants -->
+<section class="diapo">
+  <div class="cadre anim">
+    <span class="etiquette">Angular · Composants</span>
+    <h2>L'arbre des composants</h2>
+    <div class="arbre remplir">
+      <ul class="tree">
+        <li><span class="noeud racine"><b>AppComponent</b><small>app.ts · app.html</small></span>
+          <ul>
+            <li><span class="noeud zone"><b>&lt;router-outlet&gt;</b><small>une page à la fois, selon l'URL</small></span>
+              <ul>
+                <li><span class="ligne-noeuds"><span class="noeud page"><b>AccueilComponent</b><small>pages/accueil/</small></span><span class="fl">→</span><span class="noeud enfant"><b>PrixCardComponent</b><small>prix-card.component.ts</small></span></span></li>
+                <li><span class="ligne-noeuds"><span class="noeud page"><b>CarteComponent</b><small>pages/carte/</small></span><span class="fl">→</span><span class="noeud enfant"><b>CarteTunisieComponent</b><small>carte-tunisie.component.ts</small></span></span></li>
+                <li><span class="ligne-noeuds"><span class="noeud page"><b>ProduitDetailComponent</b><small>pages/produit-detail/</small></span><span class="fl">→</span><span class="noeud enfant"><b>CourbePrix</b><small>+ RelevesTable</small></span></span></li>
+                <li><span class="ligne-noeuds"><span class="noeud page"><b>MarcheDetail · MesReleves · Admin</b><small>pages/…</small></span><span class="fl">→</span><span class="noeud enfant"><b>RelevesTableComponent</b><small>releves-table.component.ts</small></span></span></li>
+                <li><span class="noeud page"><b>Marches · ReleveForm · Connexion · Inscription · Introuvable</b><small>pages sans composant enfant</small></span></li>
+              </ul>
+            </li>
+            <li><span class="noeud enfant"><b>NotificationsComponent</b><small>notifications.component.ts</small></span></li>
+          </ul>
+        </li>
       </ul>
+      <div class="grille" style="gap:.9em">
+        <div class="carte">
+          <h3>17 composants, rangés en 3 dossiers</h3>
+          <p><code>pages/</code> les écrans · <code>shared/</code> les briques réutilisables · <code>core/</code> la logique (services, guards, interceptors, store).</p>
+        </div>
+        <div class="carte">
+          <h3>Communication parent ⇄ enfant</h3>
+          <pre><span class="c">&lt;!-- accueil.component.html --&gt;</span>
+&lt;app-prix-card
+  <span class="k">[apercu]</span>=<span class="s">"apercu"</span>
+  <span class="k">(selectionner)</span>=<span class="s">"ouvrirProduit($event)"</span> /&gt;
+
+<span class="c">[ ] = @Input  : le parent envoie ⬇
+( ) = @Output : l'enfant prévient ⬆</span></pre>
+        </div>
+        <div class="carte">
+          <p>♻️ <b>RelevesTableComponent</b> est réutilisé par <b>4 pages</b> : on l'écrit une fois, on le configure avec ses <code>@Input</code>.</p>
+        </div>
+      </div>
     </div>
-    <div>
-      <h3 style="color:var(--vert);margin-top:0">Perspectives</h3>
-      <ul>
-        <li>Géolocalisation des marchés proches</li>
-        <li>Alertes de prix</li>
-        <li>Photo du prix comme preuve, réputation des contributeurs</li>
-        <li>PWA hors ligne pour signaler depuis le marché</li>
-      </ul>
-    </div>
+    <div class="legende-arbre"><span><i style="background:rgb(255 122 98 / 45%)"></i>Page (routée)</span><span><i style="background:rgb(111 211 148 / 45%)"></i>Composant réutilisable</span><span><i style="border:1px dashed var(--doux)"></i>Zone du routeur</span></div>
+    <div class="marque"><img src="../frontend/public/logo.svg" alt="">9adech ?</div><span class="numero">07</span>
   </div>
 </section>
 
-<section class="slide titre" data-n="">
-  <p class="nom" style="font-size:48pt">Merci ! Des questions ?</p>
-  <p class="sous">Démonstration en direct : <code>docker compose up --build</code> → http://localhost:4200</p>
-  <p style="font-size:13pt">github.com/Rasslenedilou/dilou-rasslene-9adech</p>
+<!-- 8. Notions Angular -->
+<section class="diapo">
+  <div class="cadre anim">
+    <span class="etiquette">Angular · Exigences du sujet</span>
+    <h2>Chaque notion, <span class="degrade">là où elle vit</span> dans le code</h2>
+    <div class="carte remplir" style="padding:.4em 1em">
+      <table>
+        <tr><th>Notion</th><th>Où</th><th>Exemple</th></tr>
+        <tr><td>Composants + <code>@Input</code> / <code>@Output</code></td><td><code>shared/components/</code></td><td><code>PrixCardComponent</code> reçoit <code>apercu</code>, émet <code>selectionner</code></td></tr>
+        <tr><td>Directives / control flow</td><td>tous les templates</td><td><code>@if</code>, <code>@for … track</code>, <code>@empty</code>, <code>[class.actif]</code></td></tr>
+        <tr><td>Pipes personnalisés</td><td><code>shared/pipes/pipes.ts</code></td><td><code>dinar</code> : 2150 → « 2,150 DT/kg » · <code>tendance</code> · <code>categorie</code> · <code>unite</code></td></tr>
+        <tr><td>Services + injection (DI)</td><td><code>core/services/</code></td><td><code>inject(ProduitService)</code>, <code>providedIn: 'root'</code></td></tr>
+        <tr><td>HttpClient + CRUD</td><td><code>api.services.ts</code></td><td><code>lister · obtenir · creer · modifier · supprimer</code></td></tr>
+        <tr><td>Routing + paramètres</td><td><code>app.routes.ts</code></td><td><code>produits/:id</code>, <code>?produitId=</code>, lazy <code>loadComponent</code></td></tr>
+        <tr><td>Formulaires réactifs + validateur</td><td><code>releve-form</code> · <code>validators.ts</code></td><td><code>prixPlausibleValidator</code>, <code>dateNonFutureValidator</code></td></tr>
+        <tr><td>Signals</td><td><code>core/store/prix.store.ts</code></td><td><code>signal()</code> pour les filtres, <code>computed()</code> pour la liste filtrée</td></tr>
+        <tr><td>Bonus : Guards</td><td><code>core/guards/guards.ts</code></td><td><code>authGuard</code>, <code>adminGuard</code>, <code>inviteGuard</code></td></tr>
+        <tr><td>Bonus : Interceptors</td><td><code>core/interceptors/</code></td><td>ajoute le jeton JWT · affiche les erreurs HTTP</td></tr>
+        <tr><td>Tests unitaires</td><td><code>*.spec.ts</code></td><td>40 tests front (Vitest) · 34 tests API (Jest)</td></tr>
+      </table>
+    </div>
+    <div class="marque"><img src="../frontend/public/logo.svg" alt="">9adech ?</div><span class="numero">08</span>
+  </div>
 </section>
 
+<!-- 9. Signals -->
+<section class="diapo">
+  <div class="cadre anim">
+    <span class="etiquette">Angular · Signals</span>
+    <h2>L'écran suit les données, <span class="degrade">tout seul</span></h2>
+    <div class="grille g2 remplir">
+      <pre><span class="c">// core/store/prix.store.ts</span>
+<span class="k">readonly</span> recherche = <span class="k">signal</span>(<span class="s">''</span>);
+<span class="k">readonly</span> categorie = <span class="k">signal</span>&lt;CategorieProduit | <span class="s">''</span>&gt;(<span class="s">''</span>);
+
+<span class="c">// recalculé automatiquement quand un filtre change</span>
+<span class="k">readonly</span> apercuFiltre = <span class="k">computed</span>(() =&gt;
+  <span class="k">this</span>.apercu().filter(a =&gt; … <span class="k">this</span>.recherche() …)
+);
+
+<span class="c">// core/services/auth.service.ts</span>
+<span class="k">readonly</span> estConnecte = <span class="k">computed</span>(() =&gt; <span class="k">this</span>.session() !== <span class="k">null</span>);
+<span class="k">readonly</span> estAdmin    = <span class="k">computed</span>(() =&gt; <span class="k">this</span>.utilisateur()?.role === <span class="s">'ADMIN'</span>);</pre>
+      <div class="grille" style="gap:.9em">
+        <div class="carte"><h3>① <code>signal()</code></h3><p>Une boîte qui contient une valeur et prévient Angular quand elle change. On la lit avec <code>recherche()</code>, on la change avec <code>.set()</code>.</p></div>
+        <div class="carte"><h3>② <code>computed()</code></h3><p>Une valeur dérivée, recalculée seulement quand un signal dont elle dépend change.</p></div>
+        <div class="carte"><h3>③ Le résultat</h3><p>On tape « tom » → <code>recherche</code> change → <code>apercuFiltre</code> se recalcule → <code>@for</code> n'affiche plus que la tomate. Aucun code de mise à jour manuelle.</p></div>
+      </div>
+    </div>
+    <div class="marque"><img src="../frontend/public/logo.svg" alt="">9adech ?</div><span class="numero">09</span>
+  </div>
+</section>
+
+<!-- 10. Routes et guards -->
+<section class="diapo">
+  <div class="cadre anim">
+    <span class="etiquette">Angular · Routing & Guards</span>
+    <h2>Chaque URL a sa page, <span class="degrade">et son videur</span></h2>
+    <div class="grille g2 remplir">
+      <div class="carte" style="padding:.4em 1em">
+        <table>
+          <tr><th>URL</th><th>Page</th><th>Guard</th></tr>
+          <tr><td><code>/</code></td><td>Accueil</td><td class="doux">—</td></tr>
+          <tr><td><code>/produits/:id</code></td><td>Fiche produit</td><td class="doux">—</td></tr>
+          <tr><td><code>/carte</code></td><td>Carte des prix</td><td class="doux">—</td></tr>
+          <tr><td><code>/marches</code>, <code>/marches/:id</code></td><td>Marchés</td><td class="doux">—</td></tr>
+          <tr><td><code>/releves/nouveau</code></td><td>Signaler un prix</td><td><code>authGuard</code></td></tr>
+          <tr><td><code>/releves/:id/modifier</code></td><td>Modifier un relevé</td><td><code>authGuard</code></td></tr>
+          <tr><td><code>/mes-releves</code></td><td>Mes relevés</td><td><code>authGuard</code></td></tr>
+          <tr><td><code>/admin</code></td><td>Administration</td><td><code>adminGuard</code></td></tr>
+          <tr><td><code>/connexion</code>, <code>/inscription</code></td><td>Compte</td><td><code>inviteGuard</code></td></tr>
+          <tr><td><code>**</code></td><td>Page 404</td><td class="doux">—</td></tr>
+        </table>
+      </div>
+      <div class="grille" style="gap:.9em">
+        <div class="carte"><h3>🚪 <code>authGuard</code></h3><p>Il faut être connecté. Sinon → <code>/connexion</code>, puis retour automatique à la page demandée.</p></div>
+        <div class="carte"><h3>🛡️ <code>adminGuard</code></h3><p>Réservé au rôle <b>ADMIN</b>. Sinon → message d'erreur et retour à l'accueil.</p></div>
+        <div class="carte"><h3>🙅 <code>inviteGuard</code></h3><p>Connexion et inscription n'ont pas de sens si l'on est déjà connecté.</p></div>
+        <div class="carte"><p>⚡ Toutes les pages sont chargées <b>à la demande</b> (<code>loadComponent</code>) : l'application démarre plus vite.</p></div>
+      </div>
+    </div>
+    <div class="marque"><img src="../frontend/public/logo.svg" alt="">9adech ?</div><span class="numero">10</span>
+  </div>
+</section>
+
+<!-- 11. Comptes et permissions -->
+<section class="diapo">
+  <div class="cadre anim">
+    <span class="etiquette">Comptes & permissions</span>
+    <h2>Qui peut faire quoi ?</h2>
+    <div class="grille" style="grid-template-columns: 1.6fr 1fr; gap:1em">
+      <div class="carte" style="padding:.4em 1em">
+        <table>
+          <tr><th>Action</th><th class="c">👀 Visiteur</th><th class="c">🙋 Membre</th><th class="c">🛡️ Admin</th></tr>
+          <tr><td>Voir les prix, la carte, les marchés</td><td class="c oui">✓</td><td class="c oui">✓</td><td class="c oui">✓</td></tr>
+          <tr><td>Signaler un prix</td><td class="c non">✗</td><td class="c oui">✓</td><td class="c oui">✓</td></tr>
+          <tr><td>Modifier / supprimer un relevé</td><td class="c non">✗</td><td class="c oui">les siens</td><td class="c oui">tous</td></tr>
+          <tr><td>Signaler un relevé suspect 🚩</td><td class="c non">✗</td><td class="c oui">✓</td><td class="c oui">✓</td></tr>
+          <tr><td>Valider un relevé signalé</td><td class="c non">✗</td><td class="c non">✗</td><td class="c oui">✓</td></tr>
+          <tr><td>Gérer produits et marchés (CRUD)</td><td class="c non">✗</td><td class="c non">✗</td><td class="c oui">✓</td></tr>
+          <tr><td>Page <code>/admin</code></td><td class="c non">✗</td><td class="c non">✗</td><td class="c oui">✓</td></tr>
+        </table>
+      </div>
+      <div class="grille" style="gap:.9em">
+        <div class="carte"><h3>🛡️ Compte admin</h3><p><code>admin@9adech.tn</code><br>mot de passe : <code>change-moi</code><br><span style="font-size:.85em">créé au démarrage depuis <code>.env</code></span></p></div>
+        <div class="carte"><h3>🙋 Compte membre (démo)</h3><p><code>membre@9adech.tn</code><br>mot de passe : <code>Membre123!</code></p></div>
+        <div class="carte"><p>🔐 Double protection : les <b>guards Angular</b> masquent les pages, l'<b>API</b> vérifie vraiment les droits (JWT + rôles).</p></div>
+      </div>
+    </div>
+    <div class="marque"><img src="../frontend/public/logo.svg" alt="">9adech ?</div><span class="numero">11</span>
+  </div>
+</section>
+
+<!-- 12. API -->
+<section class="diapo">
+  <div class="cadre anim">
+    <span class="etiquette">API REST & Swagger</span>
+    <h2><span class="degrade">25 endpoints</span>, tous documentés</h2>
+    <div class="grille remplir" style="grid-template-columns: 1fr 1.25fr; gap:1em">
+      <div class="grille" style="gap:.8em">
+        <div class="carte"><h3>🥕 Produits · 🏪 Marchés</h3><p>CRUD complet : <code>GET</code> lire · <code>POST</code> créer · <code>PATCH</code> modifier · <code>DELETE</code> supprimer.</p></div>
+        <div class="carte"><h3>🧾 Relevés de prix</h3><p>CRUD + signalement et modération.</p></div>
+        <div class="carte"><h3>📊 Statistiques</h3><p>Aperçu des prix, fiche produit, données de la carte.</p></div>
+        <div class="carte"><h3>🔑 Authentification</h3><p>Inscription, connexion (jeton JWT), profil.</p></div>
+      </div>
+      <figure><div><img class="capture" src="../docs/captures/swagger.png" alt="Swagger" style="object-fit:contain;background:#fff"></div><figcaption>Swagger : <code>localhost:3000/swagger</code> — le cadenas 🔒 = connexion requise</figcaption></figure>
+    </div>
+    <div class="marque"><img src="../frontend/public/logo.svg" alt="">9adech ?</div><span class="numero">12</span>
+  </div>
+</section>
+
+<!-- 13. Qualité et méthode -->
+<section class="diapo">
+  <div class="cadre anim">
+    <span class="etiquette">Qualité & méthode</span>
+    <h2>Testé, versionné, <span class="degrade">livré en une commande</span></h2>
+    <div class="grille g4">
+      <div class="carte chiffre"><strong class="degrade">74</strong><p>tests unitaires<br>40 front · 34 API</p></div>
+      <div class="carte chiffre"><strong class="degrade">25</strong><p>endpoints REST documentés dans Swagger</p></div>
+      <div class="carte chiffre"><strong class="degrade">17</strong><p>composants Angular standalone</p></div>
+      <div class="carte chiffre"><strong class="degrade">1</strong><p>commande pour tout lancer avec Docker</p></div>
+    </div>
+    <div class="grille g3 remplir">
+      <div class="carte"><span class="icone">🌿</span><h3>Git & GitHub</h3><p>Une branche par fonctionnalité, une Pull Request pour chacune, puis fusion dans <code>main</code>.</p></div>
+      <div class="carte"><span class="icone">✅</span><h3>Intégration continue</h3><p>À chaque PR, GitHub Actions compile, teste, puis lance <code>docker compose up --build</code> pour vérifier que tout démarre.</p></div>
+      <div class="carte"><span class="icone">📌</span><h3>Kanban GitHub Projects</h3><p>Backlog → À faire → En cours → En revue → Terminé. Chaque tâche est une Issue avec responsable et échéance.</p></div>
+    </div>
+    <div class="marque"><img src="../frontend/public/logo.svg" alt="">9adech ?</div><span class="numero">13</span>
+  </div>
+</section>
+
+<!-- 14. Lancer + merci -->
+<section class="diapo">
+  <div class="cadre anim" style="justify-content:center">
+    <span class="etiquette">Démo</span>
+    <h2>Lancer l'application</h2>
+    <div class="grille g2">
+      <pre><span class="c"># à la racine du projet (Docker Desktop ouvert)</span>
+<span class="k">docker</span> compose up --build
+
+<span class="c"># 🌐 application</span>   <span class="s">http://localhost:4200</span>
+<span class="c"># 📘 Swagger</span>       <span class="s">http://localhost:3000/swagger</span>
+
+<span class="c"># arrêter</span>
+<span class="k">docker</span> compose down</pre>
+      <div class="carte" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.6em">
+        <img src="../frontend/public/logo.svg" alt="" style="width:6em;height:6em;animation:flotte 6s ease-in-out infinite">
+        <h2 style="font-size:2.4em">Merci <span class="degrade">!</span></h2>
+        <p class="arabe" style="font-size:1.5em;color:var(--orange)">يعطيكم الصحة</p>
+        <p class="doux">Des questions ?</p>
+      </div>
+    </div>
+    <p class="doux" style="font-size:.85em">Code source : github.com/Rasslenedilou/dilou-rasslene-9adech</p>
+    <div class="marque"><img src="../frontend/public/logo.svg" alt="">9adech ?</div><span class="numero">14</span>
+  </div>
+</section>
+
+<script>
+  // Navigation au clavier, barre de progression et apparition des diapos.
+  const diapos = [...document.querySelectorAll('.diapo')];
+  const barre = document.querySelector('.progression');
+  let courante = 0;
+
+  const observateur = new IntersectionObserver((entrees) => {
+    for (const e of entrees) {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        courante = diapos.indexOf(e.target);
+        barre.style.width = ((courante + 1) / diapos.length) * 100 + '%';
+      }
+    }
+  }, { threshold: 0.55 });
+  diapos.forEach((d) => observateur.observe(d));
+
+  const aller = (i) => diapos[Math.max(0, Math.min(diapos.length - 1, i))].scrollIntoView({ behavior: 'smooth' });
+  document.addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); aller(courante + 1); }
+    if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); aller(courante - 1); }
+    if (e.key === 'Home') aller(0);
+    if (e.key === 'End') aller(diapos.length - 1);
+  });
+
+  // À l'impression, toutes les diapos sont visibles.
+  window.addEventListener('beforeprint', () => diapos.forEach((d) => d.classList.add('visible')));
+</script>
 </body>
 </html>
