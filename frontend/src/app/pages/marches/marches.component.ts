@@ -32,8 +32,8 @@ import { PrixStore } from '../../core/store/prix.store';
   `,
   styles: `
     h2 { font-size: 1.15rem; margin-top: 0.5rem; }
-    .lien-marche { display: flex; flex-direction: column; gap: 0.25rem; text-decoration: none; color: inherit; transition: border-color 0.15s; }
-    .lien-marche:hover { border-color: var(--primaire); }
+    .lien-marche { display: flex; flex-direction: column; gap: 0.25rem; text-decoration: none; color: inherit; }
+    .lien-marche:hover { transform: translateY(-3px); box-shadow: var(--ombre-haute); border-color: color-mix(in srgb, var(--primaire) 35%, transparent); }
   `,
 })
 export class MarchesComponent implements OnInit {
