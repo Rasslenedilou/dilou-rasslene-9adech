@@ -1,7 +1,15 @@
+<div class="fond-anime" aria-hidden="true">
+  <span class="bulle b1"></span>
+  <span class="bulle b2"></span>
+  <span class="bulle b3"></span>
+  <span class="bulle b4"></span>
+</div>
+
 <header class="entete">
   <div class="conteneur barre">
     <a routerLink="/" class="logo" (click)="menuOuvert.set(false)">
-      <span aria-hidden="true">🍅</span> 9adech&nbsp;<span class="accent">?</span>
+      <img src="logo.svg" alt="" width="34" height="34" class="logo-icone" />
+      <span><span class="accent">9</span>adech<span class="accent"> ?</span></span>
     </a>
 
     <button type="button" class="burger" [attr.aria-expanded]="menuOuvert()" aria-controls="menu"
@@ -18,7 +26,7 @@
         @if (auth.estAdmin()) {
           <a routerLink="/admin" routerLinkActive="actif">Administration</a>
         }
-        <span class="utilisateur petit">👤 {{ auth.utilisateur()?.nomAffiche }}</span>
+        <span class="utilisateur petit"><span class="avatar" aria-hidden="true">{{ auth.utilisateur()?.nomAffiche?.charAt(0) }}</span>{{ auth.utilisateur()?.nomAffiche }}</span>
         <button type="button" class="bouton secondaire petit" (click)="auth.deconnexion()">Déconnexion</button>
       } @else {
         <a routerLink="/connexion" routerLinkActive="actif">Connexion</a>
@@ -34,7 +42,7 @@
 
 <footer class="pied">
   <div class="conteneur petit doux">
-    9adech ? — projet Angular ICE4 · Rasslene Dilou ·
+    <span class="arabe">قداش ؟</span> · 9adech — projet Angular ICE4 · Rasslene Dilou ·
     <a href="/swagger" target="_blank" rel="noopener">Documentation de l'API</a>
   </div>
 </footer>

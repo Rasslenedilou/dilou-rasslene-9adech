@@ -1,33 +1,147 @@
+/* ----- Bandeau d'accueil ----- */
 .hero {
-  background:
-    radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 45%),
-    linear-gradient(160deg, var(--primaire-clair), var(--fond));
-  padding-block: 2.5rem 2rem;
-  border-bottom: 1px solid var(--bordure);
+  padding-block: 3.5rem 1.5rem;
+}
+
+.hero-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+}
+
+.hero-texte {
+  animation: apparition 0.8s var(--lisse) both;
 }
 
 .surtitre {
-  margin: 0;
-  font-size: 1.6rem;
-  font-weight: 800;
-  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  padding: 0.3rem 0.9rem 0.3rem 0.4rem;
+  border-radius: 999px;
+  background: var(--surface-verre);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--bordure);
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+}
+
+.surtitre .arabe {
+  padding: 0.1rem 0.7rem;
+  border-radius: 999px;
+  background: var(--degrade);
+  color: #fff;
+  font-weight: 500;
+}
+
+/* Petit point qui « respire » : les prix sont vivants. */
+.point-vivant {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--feuille);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--feuille) 60%, transparent);
+  animation: respire 2.4s ease-out infinite;
+}
+
+@keyframes respire {
+  70%,
+  100% {
+    box-shadow: 0 0 0 9px transparent;
+  }
 }
 
 .hero h1 {
-  font-size: clamp(1.8rem, 5vw, 3rem);
-  max-width: 18ch;
+  font-size: clamp(2rem, 5.2vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  max-width: 16ch;
+  margin-bottom: 1rem;
 }
 
 .hero em {
-  color: var(--primaire);
+  font-style: normal;
+  background: var(--degrade);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .intro {
-  max-width: 52ch;
+  max-width: 48ch;
   color: var(--texte-doux);
-  font-size: 1.05rem;
+  font-size: 1.08rem;
+  margin: 0 0 1.5rem;
 }
 
+/* ----- Visuel : logo flottant + étiquettes de prix ----- */
+.hero-visuel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+}
+
+.halo {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--primaire) 35%, transparent), transparent 70%);
+  filter: blur(20px);
+  animation: pulse 6s ease-in-out infinite;
+}
+
+.hero-logo {
+  position: relative;
+  filter: drop-shadow(0 24px 30px rgb(160 60 30 / 28%));
+  animation: flotte 6s ease-in-out infinite;
+}
+
+.etiquette {
+  position: absolute;
+  padding: 0.45rem 0.85rem;
+  border-radius: 14px;
+  background: var(--surface-verre);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--bordure);
+  box-shadow: var(--ombre);
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.e1 {
+  top: 12%;
+  left: 0;
+  animation: flotte 7s ease-in-out infinite -2s;
+}
+
+.e2 {
+  bottom: 12%;
+  right: 0;
+  animation: flotte 8s ease-in-out infinite -4s;
+}
+
+@keyframes flotte {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.12);
+    opacity: 0.7;
+  }
+}
+
+/* ----- Filtres et variations ----- */
 .filtres {
   display: grid;
   gap: 1rem;
@@ -42,22 +156,43 @@
 
 .petit-titre {
   font-size: 1rem;
+  font-weight: 500;
 }
 
 .variation {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 100%;
-  padding: 0.45rem 0;
+  padding: 0.55rem 0.6rem;
+  margin-inline: -0.6rem;
+  width: calc(100% + 1.2rem);
   background: none;
   border: 0;
-  border-bottom: 1px dashed var(--bordure);
+  border-radius: 10px;
   color: inherit;
   font: inherit;
   cursor: pointer;
+  transition:
+    background-color 0.3s var(--lisse),
+    padding 0.3s var(--lisse);
 }
 
-.variation:last-of-type {
-  border-bottom: 0;
+.variation:hover {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  padding-left: 0.9rem;
+}
+
+/* ----- Mobile : on garde seulement le texte du bandeau ----- */
+@media (max-width: 760px) {
+  .hero {
+    padding-top: 2rem;
+  }
+
+  .hero-grille {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visuel {
+    display: none;
+  }
 }

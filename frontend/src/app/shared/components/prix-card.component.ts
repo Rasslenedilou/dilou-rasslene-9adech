@@ -30,27 +30,53 @@ import { CategoriePipe, DinarPipe, TendancePipe } from '../pipes/pipes';
     </button>
   `,
   styles: `
+    :host { display: block; }
     .prix-card {
+      position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       gap: 0.35rem;
       width: 100%;
+      height: 100%;
       text-align: left;
       font: inherit;
       color: inherit;
       cursor: pointer;
-      transition: transform 0.15s, border-color 0.15s;
+    }
+    /* Reflet coloré qui apparaît doucement au survol. */
+    .prix-card::before {
+      content: '';
+      position: absolute;
+      inset: -40% -40% auto auto;
+      width: 70%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.5s var(--lisse), transform 0.6s var(--lisse);
+      pointer-events: none;
     }
     .prix-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--primaire);
+      transform: translateY(-4px);
+      box-shadow: var(--ombre-haute);
+      border-color: color-mix(in srgb, var(--primaire) 35%, transparent);
+    }
+    .prix-card:hover::before {
+      opacity: 1;
+      transform: translate(-10%, 10%);
+    }
+    .categorie {
+      letter-spacing: 0.02em;
     }
     .nom {
       font-size: 1.1rem;
+      font-weight: 500;
     }
     .prix {
-      font-size: 1.5rem;
-      font-weight: 800;
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
       color: var(--primaire);
     }

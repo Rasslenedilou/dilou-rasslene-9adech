@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/logo-sombre.png">
+    <img src="docs/logo/logo-clair.png" alt="Logo 9adech ? (قداش)" width="420">
+  </picture>
+</p>
+
 # 9adech ? (قداش) 🍅
 
 [![CI](https://github.com/Rasslenedilou/dilou-rasslene-9adech/actions/workflows/ci.yml/badge.svg)](https://github.com/Rasslenedilou/dilou-rasslene-9adech/actions/workflows/ci.yml)

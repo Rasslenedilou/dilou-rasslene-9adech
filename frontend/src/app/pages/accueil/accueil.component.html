@@ -1,15 +1,22 @@
 <section class="hero">
-  <div class="conteneur">
-    <p class="surtitre">قداش ؟</p>
-    <h1>Combien ça coûte <em>vraiment</em> au marché ?</h1>
-    <p class="intro">
-      Les prix relevés par les citoyens dans les marchés tunisiens.
-      Comparez avant d'acheter, partagez ce que vous voyez.
-    </p>
-    <div class="ligne">
-      <a class="bouton" routerLink="/releves/nouveau">+ Signaler un prix</a>
-      <a class="bouton secondaire" routerLink="/carte">🗺️ Voir la carte</a>
-      <span class="petit doux">{{ store.nombreReleves() }} relevés ces 30 derniers jours</span>
+  <div class="conteneur hero-grille">
+    <div class="hero-texte">
+      <p class="surtitre"><span class="arabe">قداش ؟</span><span class="point-vivant" aria-hidden="true"></span>{{ store.nombreReleves() }} relevés ces 30 derniers jours</p>
+      <h1>Combien ça coûte <em>vraiment</em> au marché ?</h1>
+      <p class="intro">
+        Les prix relevés par les citoyens dans les marchés tunisiens.
+        Comparez avant d'acheter, partagez ce que vous voyez.
+      </p>
+      <div class="ligne">
+        <a class="bouton" routerLink="/releves/nouveau">+ Signaler un prix</a>
+        <a class="bouton secondaire" routerLink="/carte">🗺️ Voir la carte</a>
+      </div>
+    </div>
+    <div class="hero-visuel" aria-hidden="true">
+      <span class="halo"></span>
+      <img src="logo.svg" alt="" width="220" height="220" class="hero-logo" />
+      <span class="etiquette e1">🍅 Tomate · 2,150 DT</span>
+      <span class="etiquette e2">🫒 Huile · 15,800 DT</span>
     </div>
   </div>
 </section>

@@ -15,13 +15,22 @@
 }
 
 .chiffre strong {
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   font-variant-numeric: tabular-nums;
 }
 
+.chiffre strong {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
 .principal strong {
-  font-size: 2rem;
-  color: var(--primaire);
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  white-space: nowrap;
+  background: var(--degrade);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .principal .badge {
